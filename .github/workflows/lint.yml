@@ -1,0 +1,21 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  eslint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # setup-node registers ESLint problem matchers, so violations show inline on the PR diff
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: ESLint (Airbnb)
+        run: npm run lint
+        # Uncomment to only warn instead of failing the check:
+        # continue-on-error: true
