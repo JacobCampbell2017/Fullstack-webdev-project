@@ -1,6 +1,6 @@
 # Fullstack Web Development Project
 
-A social media-style web app for food lovers. Users discover restaurants, leave food reviews, and follow what others are eating.
+A social media-style web app designed for food lovers. Users discover restaurants, leave food reviews, and follow what others are eating.
 
 ## Overview
 

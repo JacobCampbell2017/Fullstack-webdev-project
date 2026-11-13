@@ -20,5 +20,10 @@ export default [
       'react/react-in-jsx-scope': 'off',
       'react/jsx-uses-react': 'off',
     },
+    settings: {
+      react: {
+        version: '19.3.1',
+      },
+    },
   },
 ];
