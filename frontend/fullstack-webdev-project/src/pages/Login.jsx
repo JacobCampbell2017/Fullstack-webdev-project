@@ -47,7 +47,7 @@ export default function Login() {
   }
 
   return (
-    <main className="hero">
+    <main className="hero auth-page">
       <h1>Log in</h1>
       <form className="card login-form" onSubmit={handleSubmit}>
         <label htmlFor="login-email">

@@ -86,6 +86,11 @@ body {
   text-decoration: none;
 }
 
+/* Login/Register only: give the heading a full-height line so the "g" doesn't touch the form */
+.auth-page h1 {
+  line-height: 1.2;
+}
+
 .login-form {
   display: grid;
   gap: 16px;

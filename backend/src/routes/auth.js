@@ -27,6 +27,12 @@ router.post('/login', async (req, res) => {
     if (!user || !(await verifyPassword(password, user.password_hash))) {
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
+    // Fresh session ID on login, so an ID someone planted before login can't be reused.
+    await new Promise((resolve, reject) => {
+      req.session.regenerate((err) => (err ? reject(err) : resolve()));
+    });
+    // Remember who this browser is; express-session saves it when the response is sent.
+    req.session.userId = user.id;
     // Only send back safe fields, never password_hash.
     return res.json({ user: { id: user.id, username: user.username } });
   } catch (err) {
@@ -61,6 +67,40 @@ router.post('/register', async (req, res) => {
         : 'That username is already taken.';
       return res.status(409).json({ error });
     }
+    console.error(err);
+    return res.status(500).json({ error: 'Something went wrong. Try again later.' });
+  }
+});
+
+// POST /api/logout  Ends the session on the server and deletes the browser's cookie.
+router.post('/logout', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Could not log out. Try again.' });
+    }
+    // 'connect.sid' is express-session's default cookie name.
+    res.clearCookie('connect.sid');
+    return res.json({ ok: true });
+  });
+});
+
+// GET /api/me  Who is logged in on this browser? 401 if nobody.
+router.get('/me', async (req, res) => {
+  if (!req.session.userId) {
+    return res.status(401).json({ error: 'Not logged in.' });
+  }
+  try {
+    const [rows] = await db.query(
+      'SELECT id, username FROM users WHERE id = ?',
+      [req.session.userId],
+    );
+    // The account may have been deleted since they logged in.
+    if (!rows[0]) {
+      return res.status(401).json({ error: 'Not logged in.' });
+    }
+    return res.json({ user: rows[0] });
+  } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'Something went wrong. Try again later.' });
   }

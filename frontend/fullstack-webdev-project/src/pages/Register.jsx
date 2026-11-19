@@ -30,7 +30,7 @@ export default function Register() {
   }
 
   return (
-    <main className="hero">
+    <main className="hero auth-page">
       <h1>Create account</h1>
       <form className="card login-form" onSubmit={handleSubmit}>
         <label htmlFor="register-username">
