@@ -35,8 +35,8 @@ docker compose --env-file backend/.env exec db mysql -u root -p food_reviews -e 
 To check the connection while the backend is running:
 
 ```bash
-npm install backend
-npm backend run dev
+npm --prefix backend
+npm --prefix backend run dev
 # In another terminal:
 curl -fsS http://localhost:5000/api/health
 ```
