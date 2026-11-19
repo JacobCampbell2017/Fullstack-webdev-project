@@ -104,6 +104,15 @@ body {
   margin-left: 0;
 }
 
+.login-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  color: #d32f2f;
+}
+
 footer {
   margin-top: 40px;
   padding: 20px;

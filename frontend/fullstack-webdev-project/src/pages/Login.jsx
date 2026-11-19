@@ -5,13 +5,20 @@ import { useState } from 'react';
 export default function Login() {
   // Text shown under the button: a welcome message or an error.
   const [message, setMessage] = useState('');
+  // True when `message` is an error, so it can be shown in red.
+  const [isError, setIsError] = useState(false);
+  // True while waiting for the server, so the button can't be clicked twice.
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Sends the form to POST /api/login and shows the result.
   async function handleSubmit(event) {
     // Stop the browser's default submit, which would reload the page with the password in the URL.
     event.preventDefault();
+    // Save the form now: React sets event.currentTarget to null once we `await` below.
+    const form = event.currentTarget;
     // FormData reads each input by its `name` attribute.
-    const { email, password } = Object.fromEntries(new FormData(event.currentTarget));
+    const { email, password } = Object.fromEntries(new FormData(form));
+    setIsSubmitting(true);
     try {
       // `/api` is forwarded to the backend by the proxy in vite.config.js.
       const res = await fetch('/api/login', {
@@ -22,10 +29,20 @@ export default function Login() {
       const data = await res.json();
       // res.ok is true for 2xx statuses; otherwise the backend sends { error }.
       setMessage(res.ok ? `Welcome, ${data.user.username}!` : data.error);
+      setIsError(!res.ok);
+      if (!res.ok) {
+        // Like most sites: keep the email, clear the password and put the cursor back in it.
+        form.elements.password.value = '';
+        form.elements.password.focus();
+      }
     } catch (err) {
       console.error(err);
       // fetch only throws on network failure (e.g. backend not running).
       setMessage('Could not reach the server.');
+      setIsError(true);
+    } finally {
+      // Runs after success or failure, so the button always comes back.
+      setIsSubmitting(false);
     }
   }
 
@@ -48,9 +65,11 @@ export default function Login() {
           />
         </label>
         <div>
-          <button type="submit">Log in</button>
-          {/* role="status" makes screen readers announce the message */}
-          <p role="status">
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Logging in…' : 'Log in'}
+          </button>
+          {/* "alert" makes screen readers announce errors right away; "status" waits politely */}
+          <p role={isError ? 'alert' : 'status'} className={isError ? 'form-error' : undefined}>
             {message}
           </p>
         </div>
