@@ -81,6 +81,29 @@ body {
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
+.navbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 360px);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.login-form input {
+  display: block;
+  width: 100%;
+}
+
+.login-form button {
+  width: 100%;
+  margin-left: 0;
+}
+
 footer {
   margin-top: 40px;
   padding: 20px;

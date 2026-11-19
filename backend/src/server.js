@@ -1,8 +1,14 @@
 const express = require('express');
 const db = require('./db');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 const PORT = 5000;
+
+// Parse JSON request bodies into req.body (needed by the login/register routes).
+app.use(express.json());
+// Login/register routes, prefixed with /api (e.g. /api/login).
+app.use('/api', authRoutes);
 
 // Check database connection
 app.get('/api/health', async (req, res) => {

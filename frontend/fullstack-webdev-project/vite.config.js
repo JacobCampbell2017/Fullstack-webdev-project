@@ -4,4 +4,6 @@ import { defineConfig } from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Dev only: forward /api requests to the Express backend so fetch('/api/...') just works.
+  server: { proxy: { '/api': 'http://localhost:5000' } },
 });
