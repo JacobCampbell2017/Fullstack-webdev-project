@@ -4,7 +4,6 @@ const db = require('./db');
 const app = express();
 const PORT = 5000;
 
-
 // Check database connection
 app.get('/api/health', async (req, res) => {
   try {
