@@ -15,6 +15,34 @@ A social media-style web app designed for food lovers. Users discover restaurant
 - **React** – frontend client
 - **Node.js** – server runtime
 
+## Local Database
+
+Run these commands from the repo root with Docker Compose v2. `cp -n` keeps an existing `backend/.env`.
+
+```bash
+cp -n backend/.env.example backend/.env
+```
+
+Set `DB_PASSWORD` in `backend/.env` and use `DB_HOST=127.0.0.1`, `DB_USER=root`, and `DB_NAME=food_reviews` for this local setup.
+
+
+```bash
+docker compose --env-file backend/.env up -d db
+docker compose --env-file backend/.env logs db
+docker compose --env-file backend/.env exec db mysql -u root -p food_reviews -e 'SHOW TABLES;'
+```
+
+To check the connection while the backend is running:
+
+```bash
+npm install backend
+npm backend run dev
+# In another terminal:
+curl -fsS http://localhost:5000/api/health
+```
+
+The health endpoint returns `{"db":"ok"}` if it is successfully running. To stop MySQL and keep its data, run `docker compose --env-file backend/.env down`.
+
 ## Code Style & Linting
 
 All JavaScript follows the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript), enforced by [ESLint 9](https://eslint.org/) using [`eslint-config-airbnb-extended`](https://www.npmjs.com/package/eslint-config-airbnb-extended). Every pull request to `main` is linted automatically by GitHub Actions (`.github/workflows/lint.yml`), and lint errors fail the check.
