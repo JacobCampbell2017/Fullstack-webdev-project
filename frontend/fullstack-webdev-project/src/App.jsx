@@ -1,5 +1,6 @@
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Profile from './pages/Profile';
 import './App.css';
 
 function Home() {
@@ -46,7 +47,8 @@ const PAGES = { '/login': Login, '/register': Register };
 function App() {
   // Current URL path without a trailing slash, so /login/ also matches '/login'.
   const path = window.location.pathname.replace(/\/+$/, '');
-  const Page = PAGES[path] || Home;
+  // /users/<name> can't be an exact key in PAGES, so it's matched by its start.
+  const Page = PAGES[path] || (path.startsWith('/users/') ? Profile : Home);
 
   return (
     <div>

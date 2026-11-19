@@ -28,13 +28,16 @@ export default function Login() {
       });
       const data = await res.json();
       // res.ok is true for 2xx statuses; otherwise the backend sends { error }.
-      setMessage(res.ok ? `Welcome, ${data.user.username}!` : data.error);
-      setIsError(!res.ok);
-      if (!res.ok) {
-        // Like most sites: keep the email, clear the password and put the cursor back in it.
-        form.elements.password.value = '';
-        form.elements.password.focus();
+      if (res.ok) {
+        // Logged in: the session cookie is set, so go to their profile page.
+        window.location.href = `/users/${encodeURIComponent(data.user.username)}`;
+        return;
       }
+      setMessage(data.error);
+      setIsError(true);
+      // Like most sites: keep the email, clear the password and put the cursor back in it.
+      form.elements.password.value = '';
+      form.elements.password.focus();
     } catch (err) {
       console.error(err);
       // fetch only throws on network failure (e.g. backend not running).
