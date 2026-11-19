@@ -1,8 +1,12 @@
 const express = require('express');
 const db = require('./db');
+const restaurantRoutes = require('../routes/restaurants')
 
 const app = express();
-const PORT = 5000;
+const PORT = 5001;
+
+// Connects api prefix with restaurant routes 
+app.use('/api', restaurantRoutes);
 
 // Check database connection
 app.get('/api/health', async (req, res) => {
