@@ -103,14 +103,16 @@ router.get('/cuisines', async (req, res) => {
 // POST /api/restaurants adds one restaurant into the db
 router.post('/restaurants', async (req, res) => {
   try {
-    const { price, name, city, address, cuisine } = req.body;
-    const sql =
-      'INSERT INTO restaurants (price, name, city, address, cuisine) VALUES (?, ?, ?, ?, ?)';
+    const {
+      price, name, city, address, cuisine,
+    } = req.body;
+    const sql = 'INSERT INTO restaurants (price, name, city, address, cuisine)'
+    + 'VALUES (?, ?, ?, ?, ?)';
     const params = [];
 
     // regular expressions for string input validation
-    const onlyLetters = /^[A-Za-z\s']+$/;           // name, city, cuisine
-    const onlyDigits = /^[1-3]$/;                   // price
+    const onlyLetters = /^[A-Za-z\s']+$/; // name, city, cuisine
+    const onlyDigits = /^[1-3]$/; // price
     const lettersAndDigits = /^[A-Za-z0-9\s.'#]+$/; // address
 
     // validation for fields before they're entered into db
@@ -121,10 +123,10 @@ router.post('/restaurants', async (req, res) => {
       return res.status(400).json({ error: 'Price levels range from 1-3' });
     }
     if (
-      !name.match(onlyLetters) ||
-      !city.match(onlyLetters) ||
-      !address.match(lettersAndDigits) ||
-      !cuisine.match(onlyLetters)
+      !name.match(onlyLetters)
+      || !city.match(onlyLetters)
+      || !address.match(lettersAndDigits)
+      || !cuisine.match(onlyLetters)
     ) {
       return res
         .status(400)
@@ -144,7 +146,7 @@ router.post('/restaurants', async (req, res) => {
       .status(201)
       .json({ message: 'Successfully created restaurant' });
   } catch (err) {
-    console.error(err)
+    console.error(err);
     return res.status(500).json({ message: 'Error adding restaurant' });
   }
 });
