@@ -26,4 +26,9 @@ export default [
       },
     },
   },
+  {
+    // Browser code: fetch/FormData are browser APIs, not Node builtins
+    files: ['frontend/**'],
+    rules: { 'n/no-unsupported-features/node-builtins': 'off' },
+  },
 ];
