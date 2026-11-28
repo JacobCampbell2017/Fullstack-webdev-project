@@ -1,4 +1,4 @@
-// Login page (/login): email + password form that checks the account with the backend.
+// Login page (/login): username-or-email + password form that checks the account with the backend.
 import { useState } from 'react';
 
 // Renders the login form and shows the server's reply below the button.
@@ -17,14 +17,14 @@ export default function Login() {
     // Save the form now: React sets event.currentTarget to null once we `await` below.
     const form = event.currentTarget;
     // FormData reads each input by its `name` attribute.
-    const { email, password } = Object.fromEntries(new FormData(form));
+    const { login, password } = Object.fromEntries(new FormData(form));
     setIsSubmitting(true);
     try {
       // `/api` is forwarded to the backend by the proxy in vite.config.js.
       const res = await fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ login, password }),
       });
       const data = await res.json();
       // res.ok is true for 2xx statuses; otherwise the backend sends { error }.
@@ -35,7 +35,7 @@ export default function Login() {
       }
       setMessage(data.error);
       setIsError(true);
-      // Like most sites: keep the email, clear the password and put the cursor back in it.
+      // Resets password box like most sites
       form.elements.password.value = '';
       form.elements.password.focus();
     } catch (err) {
@@ -53,9 +53,9 @@ export default function Login() {
     <main className="hero auth-page">
       <h1>Log in</h1>
       <form className="card login-form" onSubmit={handleSubmit}>
-        <label htmlFor="login-email">
-          Email
-          <input id="login-email" name="email" type="email" autoComplete="username" required />
+        <label htmlFor="login-id">
+          Username or email
+          <input id="login-id" name="login" autoComplete="username" required />
         </label>
         <label htmlFor="login-password">
           Password

@@ -1,5 +1,4 @@
-// Profile page (/users/:username): public profile info, plus a log-out button
-// when you're looking at your own profile.
+// Profile page (/users/:username): public profile info. Logout lives in the navbar.
 import { useEffect, useState } from 'react';
 
 export default function Profile() {
@@ -7,11 +6,9 @@ export default function Profile() {
   const username = window.location.pathname.split('/')[2];
   // { username, joinedAt } from the server, or null while loading.
   const [profile, setProfile] = useState(null);
-  // True when the logged-in user is the owner of this profile.
-  const [isMe, setIsMe] = useState(false);
   const [error, setError] = useState('');
 
-  // Runs once after the first render: load the profile, then check who is logged in.
+  // Runs once after the first render: load the profile.
   useEffect(() => {
     async function load() {
       try {
@@ -22,13 +19,6 @@ export default function Profile() {
           return;
         }
         setProfile(profileData.user);
-
-        // The browser sends the login cookie automatically; 401 just means "not logged in".
-        const meRes = await fetch('/api/me');
-        if (meRes.ok) {
-          const meData = await meRes.json();
-          setIsMe(meData.user.username === profileData.user.username);
-        }
       } catch (err) {
         console.error(err);
         setError('Could not reach the server.');
@@ -36,20 +26,6 @@ export default function Profile() {
     }
     load();
   }, [username]);
-
-  // Ends the session on the server, then sends the user back to the login page.
-  async function handleLogout() {
-    try {
-      const res = await fetch('/api/logout', { method: 'POST' });
-      if (!res.ok) {
-        throw new Error(`Logout failed with status ${res.status}`);
-      }
-      window.location.href = '/login';
-    } catch (err) {
-      console.error(err);
-      setError('Could not log out. Try again.');
-    }
-  }
 
   if (error) {
     return (
@@ -78,12 +54,6 @@ export default function Profile() {
           {' '}
           {new Date(profile.joinedAt).toLocaleDateString()}
         </p>
-        {isMe && (
-          <>
-            <p>You are logged in.</p>
-            <button type="button" onClick={handleLogout}>Log out</button>
-          </>
-        )}
       </div>
     </main>
   );
