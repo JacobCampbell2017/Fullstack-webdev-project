@@ -1,15 +1,16 @@
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Profile from './pages/Profile';
-import { useState } from 'react';
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Profile from "./pages/Profile";
+import { useState } from "react";
 
-import './App.css';
-import pizza from './assets/pizza.jpg';
-import burger from './assets/burger.jpg';
-import sushi from './assets/sushi.jpg';
+import "./App.css";
+import pizza from "./assets/pizza.jpg";
+import burger from "./assets/burger.jpg";
+import sushi from "./assets/sushi.jpg";
 
-function App() {
-  const [search, setSearch] = useState('');
+function Home() {
+  const [search, setSearch] = useState("");
+
   return (
     <div>
       <nav className="navbar">
@@ -27,7 +28,7 @@ function App() {
                 <a href="#reviews">Reviews</a>
               </li>
               <li>
-                <a href="#login">Login</a>
+                <a href="/login">Login</a>
               </li>
             </ul>
           </nav>
@@ -47,21 +48,21 @@ function App() {
         <button
           type="button"
           onClick={() => {
-            if (search.toLowerCase() === 'pizza') {
-              document.getElementById('pizza-card').scrollIntoView({
-                behavior: 'smooth',
+            if (search.toLowerCase() === "pizza") {
+              document.getElementById("pizza-card").scrollIntoView({
+                behavior: "smooth",
               });
-            } else if (search.toLowerCase() === 'burger') {
-              document.getElementById('burger-card').scrollIntoView({
-                behavior: 'smooth',
+            } else if (search.toLowerCase() === "burger") {
+              document.getElementById("burger-card").scrollIntoView({
+                behavior: "smooth",
               });
-            } else if (search.toLowerCase() === 'sushi') {
-              document.getElementById('sushi-card').scrollIntoView({
-                behavior: 'smooth',
+            } else if (search.toLowerCase() === "sushi") {
+              document.getElementById("sushi-card").scrollIntoView({
+                behavior: "smooth",
               });
             } else {
               // eslint-disable-next-line no-alert
-              alert('Restaurant not found.');
+              alert("Restaurant not found.");
             }
           }}
         >
@@ -76,7 +77,6 @@ function App() {
           <button type="button">🍔 Burger</button>
           <button type="button">🍣 Sushi</button>
           <button type="button">☕ Cafe</button>
-          ☕
           <button type="button">🥗 Healthy</button>
           <button type="button">🍜 Asian</button>
         </div>
@@ -99,11 +99,11 @@ function App() {
                 // eslint-disable-next-line no-alert
                 alert(
                   `Mario's Pizza
-
-Location: Hillsboro, OR
-Rating: 4.8
-Cuisine: Italian
-Open Until 10 PM`,
+    
+    Location: Hillsboro, OR
+    Rating: 4.8
+    Cuisine: Italian
+    Open Until 10 PM`,
                 );
               }}
             >
@@ -124,11 +124,11 @@ Open Until 10 PM`,
                 // eslint-disable-next-line no-alert
                 alert(
                   `Classic Burger
-
-Location: Hillsboro, OR
-Rating: 4.7
-Cuisine: American
-Open Until 11 PM`,
+    
+    Location: Hillsboro, OR
+    Rating: 4.7
+    Cuisine: American
+    Open Until 11 PM`,
                 );
               }}
             >
@@ -149,11 +149,11 @@ Open Until 11 PM`,
                 // eslint-disable-next-line no-alert
                 alert(
                   `Sakura Sushi
-
-Location: Hillsboro, OR
-Rating: 4.9
-Cuisine: Japanese
-Open Until 9 PM`,
+    
+    Location: Hillsboro, OR
+    Rating: 4.9
+    Cuisine: Japanese
+    Open Until 9 PM`,
                 );
               }}
             >
@@ -162,42 +162,22 @@ Open Until 9 PM`,
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
 // Which component to show for each URL path; anything else shows Home.
-const PAGES = { '/login': Login, '/register': Register };
+const PAGES = { "/login": Login, "/register": Register };
 
 function App() {
   // Current URL path without a trailing slash, so /login/ also matches '/login'.
-  const path = window.location.pathname.replace(/\/+$/, '');
+  const path = window.location.pathname.replace(/\/+$/, "");
   // /users/<name> can't be an exact key in PAGES, so it's matched by its start.
-  const Page = PAGES[path] || (path.startsWith('/users/') ? Profile : Home);
+  const Page = PAGES[path] || (path.startsWith("/users/") ? Profile : Home);
 
   return (
     <div>
-      <nav className="navbar">
-        <h2>Restaurant Reviewer</h2>
-        <ul>
-          <li>
-            {/* aria-current tells screen readers which page is open */}
-            <a href="/" aria-current={Page === Home ? 'page' : undefined}>
-              Home
-            </a>
-          </li>
-          <li>Restaurants</li>
-          <li>Reviews</li>
-          <li>
-            <a href="/login" aria-current={Page === Login ? 'page' : undefined}>
-              Login
-            </a>
-          </li>
-        </ul>
-      </nav>
-
       <Page />
-
       <footer>
         <p>© 2026 Restaurant Reviewer. All rights reserved.</p>
       </footer>
