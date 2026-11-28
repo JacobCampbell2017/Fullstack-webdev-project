@@ -44,11 +44,24 @@
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
+   h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #f3f4f6;
+  }
 
+  p,
+  a {
+    color: #e5e7eb;
+  }
+}
   #social .button-icon {
     filter: invert(1) brightness(2);
   }
-}
+
 
 body {
   margin: 0;

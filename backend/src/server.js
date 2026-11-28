@@ -4,6 +4,7 @@ const session = require('express-session');
 const db = require('./db');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
+const restaurantRoutes = require('./routes/restaurants');
 
 // Stop right away instead of running with no way to sign session cookies.
 if (!process.env.SESSION_SECRET) {
@@ -11,7 +12,7 @@ if (!process.env.SESSION_SECRET) {
 }
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5001;
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Parse JSON request bodies into req.body (needed by the login/register routes).
@@ -33,6 +34,8 @@ app.use(session({
 app.use('/api', authRoutes);
 // Profile routes (e.g. /api/users/jacob).
 app.use('/api/users', userRoutes);
+// Connects api prefix with restaurant routes
+app.use('/api', restaurantRoutes);
 
 // Check database connection
 app.get('/api/health', async (req, res) => {

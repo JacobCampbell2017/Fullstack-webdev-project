@@ -3,22 +3,25 @@
 CREATE DATABASE IF NOT EXISTS food_reviews;
 USE food_reviews;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) NOT NULL UNIQUE,
   email VARCHAR(255) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  user_role VARCHAR(20) NOT NULL DEFAULT 'user'
 );
 
-CREATE TABLE restaurants (
+CREATE TABLE IF NOT EXISTS restaurants (
   id INT AUTO_INCREMENT PRIMARY KEY,
+  price TINYINT NOT NULL CHECK (price BETWEEN 1 AND 3),
   name VARCHAR(100) NOT NULL,
+  city VARCHAR(100) NOT NULL,
   address VARCHAR(255),
   cuisine VARCHAR(50)
 );
 
-CREATE TABLE reviews (
+CREATE TABLE IF NOT EXISTS reviews (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   restaurant_id INT NOT NULL,
@@ -29,7 +32,7 @@ CREATE TABLE reviews (
   FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE CASCADE
 );
 
-CREATE TABLE follows (
+CREATE TABLE IF NOT EXISTS follows (
   follower_id INT NOT NULL,
   followee_id INT NOT NULL,
   PRIMARY KEY (follower_id, followee_id),

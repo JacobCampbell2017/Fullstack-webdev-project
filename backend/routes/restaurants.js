@@ -1,0 +1,154 @@
+// Restaurant routes: handles queries and allows adding reviews to db
+// ex. /api/restaurants will return all restaurants
+const express = require('express');
+const db = require('../src/db');
+
+const router = express.Router();
+
+// GET /api/restaurants with optional query parameters
+// ex. /api/restaurants returns all restuarants
+// ex. /api/restuarants?price=2 returns all restaurants with price level 2
+router.get('/restaurants', async (req, res) => {
+  try {
+    // unpacks the query parameters that were sent in the URL
+    const { cuisine, price, city } = req.query;
+
+    // regular expressions for string input validation
+    const onlyLetters = /^[A-Za-z\s']+$/; // names, city, cuisine
+    const onlyDigits = /^[1-3]$/; // price
+
+    // select all restaurants from restaurants table
+    let sql = 'SELECT * FROM restaurants';
+    // for parameters that were entered
+    const params = [];
+    // for placeholders in SQL command
+    // ex. cuisine = ?
+    const query = [];
+
+    // checks if query params are undefined or not with data validation
+    if (cuisine) {
+      if (!cuisine.match(onlyLetters)) {
+        return res
+          .status(400)
+          .json({ error: 'No special characters or numbers allowed' });
+      }
+      query.push('cuisine = ?');
+      params.push(cuisine);
+    }
+
+    if (price) {
+      if (!price.match(onlyDigits)) {
+        return res.status(400).json({ error: 'Price levels range from 1-3' });
+      }
+      query.push('price = ?');
+      params.push(price);
+    }
+
+    if (city) {
+      if (!city.match(onlyLetters)) {
+        return res
+          .status(400)
+          .json({ error: 'No special characters or numbers allowed' });
+      }
+      query.push('city = ?');
+      params.push(city);
+    }
+
+    // if params exist, add them to the sql command
+    if (query.length > 0) {
+      sql += ` WHERE ${query.join(' AND ')}`;
+    }
+
+    // returns all restaurants that match the query
+    const [restaurants] = await db.query(sql, params);
+    return res.json(restaurants);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Error fetching restuarants' });
+  }
+});
+
+// GET api/restaurants/:id
+// ex. returns the restaurant info with the id '123'
+router.get('/restaurants/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const sql = 'SELECT * FROM restaurants WHERE id = ?';
+    const [restaurant] = await db.query(sql, [id]);
+
+    // handling if nothing was returned from the query
+    if (restaurant.length === 0) {
+      return res.status(404).json({ message: 'Restaurant not found' });
+    }
+    return res.json(restaurant[0]);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Error fetching restuarants' });
+  }
+});
+
+// GET /api/cuisines returns all cuisine types in db
+router.get('/cuisines', async (req, res) => {
+  // select all cuisine types from restaurant table
+  const sql = 'SELECT DISTINCT cuisine FROM restaurants';
+  try {
+    const [cuisines] = await db.query(sql);
+    return res.json(cuisines);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Error fetching cuisines' });
+  }
+});
+
+// POST /api/restaurants adds one restaurant into the db
+router.post('/restaurants', async (req, res) => {
+  try {
+    const {
+      price, name, city, address, cuisine,
+    } = req.body;
+    const sql = 'INSERT INTO restaurants (price, name, city, address, cuisine)'
+    + 'VALUES (?, ?, ?, ?, ?)';
+    const params = [];
+
+    // regular expressions for string input validation
+    const onlyLetters = /^[A-Za-z\s']+$/; // name, city, cuisine
+    const onlyDigits = /^[1-3]$/; // price
+    const lettersAndDigits = /^[A-Za-z0-9\s.'#]+$/; // address
+
+    // validation for fields before they're entered into db
+    if (!price || !name || !city || !address || !cuisine) {
+      return res.status(400).json({ message: 'All fields must be filled out' });
+    }
+    if (!price.match(onlyDigits)) {
+      return res.status(400).json({ error: 'Price levels range from 1-3' });
+    }
+    if (
+      !name.match(onlyLetters)
+      || !city.match(onlyLetters)
+      || !address.match(lettersAndDigits)
+      || !cuisine.match(onlyLetters)
+    ) {
+      return res
+        .status(400)
+        .json({ error: 'No special characters or numbers allowed' });
+    }
+
+    // add fields into the params array
+    params.push(price);
+    params.push(name);
+    params.push(city);
+    params.push(address);
+    params.push(cuisine);
+
+    // add restaurant into the db
+    await db.query(sql, params);
+    return res
+      .status(201)
+      .json({ message: 'Successfully created restaurant' });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Error adding restaurant' });
+  }
+});
+
+module.exports = router;
