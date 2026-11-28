@@ -38,7 +38,7 @@ To check the connection while the backend is running:
 npm --prefix backend
 npm --prefix backend run dev
 # In another terminal:
-curl -fsS http://localhost:5000/api/health
+curl -fsS http://localhost:5001/api/health
 ```
 
 The health endpoint returns `{"db":"ok"}` if it is successfully running. To stop MySQL and keep its data, run `docker compose --env-file backend/.env down`.

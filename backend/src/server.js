@@ -4,7 +4,7 @@ const session = require('express-session');
 const db = require('./db');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
-const restaurantRoutes = require('../routes/restaurants');
+const restaurantRoutes = require('./routes/restaurants');
 
 // Stop right away instead of running with no way to sign session cookies.
 if (!process.env.SESSION_SECRET) {
@@ -12,7 +12,7 @@ if (!process.env.SESSION_SECRET) {
 }
 
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Parse JSON request bodies into req.body (needed by the login/register routes).
