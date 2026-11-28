@@ -107,10 +107,11 @@ router.get('/cuisines', async (req, res) => {
 // before allowing them to view the endpoint and add to the database
 router.post('/restaurants', authAdmin, async (req, res) => {
   try {
-    const { price, name, city, address, cuisine } = req.body;
-    const sql =
-      'INSERT INTO restaurants (price, name, city, address, cuisine) ' +
-      'VALUES (?, ?, ?, ?, ?)';
+    const {
+      price, name, city, address, cuisine,
+    } = req.body;
+    const sql = 'INSERT INTO restaurants (price, name, city, address, cuisine) '
+      + 'VALUES (?, ?, ?, ?, ?)';
     const params = [];
 
     // Regular expressions for string input validation
@@ -126,10 +127,10 @@ router.post('/restaurants', authAdmin, async (req, res) => {
       return res.status(400).json({ error: 'Price levels range from 1-3' });
     }
     if (
-      !name.match(onlyLetters) ||
-      !city.match(onlyLetters) ||
-      !address.match(lettersAndDigits) ||
-      !cuisine.match(onlyLetters)
+      !name.match(onlyLetters)
+      || !city.match(onlyLetters)
+      || !address.match(lettersAndDigits)
+      || !cuisine.match(onlyLetters)
     ) {
       return res
         .status(400)

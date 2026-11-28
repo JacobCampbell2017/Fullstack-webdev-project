@@ -32,7 +32,7 @@ const authAdmin = async function authUserIsAnAdmin(req, res, next) {
     return res
       .status(500)
       .json({ message: 'Error: unable to verify user role' });
-  } 
+  }
 };
 
 module.exports = authAdmin;

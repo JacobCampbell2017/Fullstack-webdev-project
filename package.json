@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "A social media-style web app for food lovers. Users discover restaurants, leave food reviews, and follow what others are eating.",
   "scripts": {
-    "lint": "eslint . --no-error-on-unmatched-pattern",
-    "lint:fix": "eslint . --fix --no-error-on-unmatched-pattern"
+    "lint": "eslint frontend/ backend/ --no-error-on-unmatched-pattern",
+    "lint:fix": "eslint frontend/ backend/ --fix --no-error-on-unmatched-pattern"
   },
   "keywords": [],
   "author": "",

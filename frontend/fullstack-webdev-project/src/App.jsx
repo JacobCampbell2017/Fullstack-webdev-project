@@ -1,15 +1,15 @@
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Profile from "./pages/Profile";
-import { useState } from "react";
+import { useState } from 'react';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Profile from './pages/Profile';
 
-import "./App.css";
-import pizza from "./assets/pizza.jpg";
-import burger from "./assets/burger.jpg";
-import sushi from "./assets/sushi.jpg";
+import './App.css';
+import pizza from './assets/pizza.jpg';
+import burger from './assets/burger.jpg';
+import sushi from './assets/sushi.jpg';
 
 function Home() {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
 
   return (
     <div>
@@ -48,21 +48,21 @@ function Home() {
         <button
           type="button"
           onClick={() => {
-            if (search.toLowerCase() === "pizza") {
-              document.getElementById("pizza-card").scrollIntoView({
-                behavior: "smooth",
+            if (search.toLowerCase() === 'pizza') {
+              document.getElementById('pizza-card').scrollIntoView({
+                behavior: 'smooth',
               });
-            } else if (search.toLowerCase() === "burger") {
-              document.getElementById("burger-card").scrollIntoView({
-                behavior: "smooth",
+            } else if (search.toLowerCase() === 'burger') {
+              document.getElementById('burger-card').scrollIntoView({
+                behavior: 'smooth',
               });
-            } else if (search.toLowerCase() === "sushi") {
-              document.getElementById("sushi-card").scrollIntoView({
-                behavior: "smooth",
+            } else if (search.toLowerCase() === 'sushi') {
+              document.getElementById('sushi-card').scrollIntoView({
+                behavior: 'smooth',
               });
             } else {
               // eslint-disable-next-line no-alert
-              alert("Restaurant not found.");
+              alert('Restaurant not found.');
             }
           }}
         >
@@ -167,13 +167,13 @@ function Home() {
 }
 
 // Which component to show for each URL path; anything else shows Home.
-const PAGES = { "/login": Login, "/register": Register };
+const PAGES = { '/login': Login, '/register': Register };
 
 function App() {
   // Current URL path without a trailing slash, so /login/ also matches '/login'.
-  const path = window.location.pathname.replace(/\/+$/, "");
+  const path = window.location.pathname.replace(/\/+$/, '');
   // /users/<name> can't be an exact key in PAGES, so it's matched by its start.
-  const Page = PAGES[path] || (path.startsWith("/users/") ? Profile : Home);
+  const Page = PAGES[path] || (path.startsWith('/users/') ? Profile : Home);
 
   return (
     <div>
