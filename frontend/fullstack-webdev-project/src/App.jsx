@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
@@ -13,28 +13,7 @@ function Home() {
 
   return (
     <div>
-      <nav className="navbar">
-        <h2>Restaurant Reviewer</h2>
-        <ul>
-          <nav>
-            <ul>
-              <li>
-                <a href="#home">Home</a>
-              </li>
-              <li>
-                <a href="#restaurants">Restaurants</a>
-              </li>
-              <li>
-                <a href="#reviews">Reviews</a>
-              </li>
-              <li>
-                <a href="/login">Login</a>
-              </li>
-            </ul>
-          </nav>
-        </ul>
-      </nav>
-
+      {/* The navbar is in App (below) so every page shares it and it knows who is logged in. */}
       <section id="home" className="hero">
         <h1>Find the Best Restaurants Near You</h1>
         <p>Search, explore, and review your favorite restaurants.</p>
@@ -169,14 +148,92 @@ function Home() {
 // Which component to show for each URL path; anything else shows Home.
 const PAGES = { '/login': Login, '/register': Register };
 
+// Ends the session on the server, then sends the user back to the login page.
+async function handleLogout() {
+  try {
+    const res = await fetch('/api/logout', { method: 'POST' });
+    if (!res.ok) {
+      throw new Error(`Logout failed with status ${res.status}`);
+    }
+    window.location.href = '/login';
+  } catch (err) {
+    console.error(err);
+    // eslint-disable-next-line no-alert
+    alert('Could not log out. Try again.');
+  }
+}
+
 function App() {
   // Current URL path without a trailing slash, so /login/ also matches '/login'.
   const path = window.location.pathname.replace(/\/+$/, '');
   // /users/<name> can't be an exact key in PAGES, so it's matched by its start.
   const Page = PAGES[path] || (path.startsWith('/users/') ? Profile : Home);
+  // Who is logged in: undefined while checking, null if nobody, else { id, username, user_role }.
+  const [me, setMe] = useState(undefined);
+  const myProfile = me && `/users/${encodeURIComponent(me.username)}`;
+
+  // Runs once on page load. The browser sends the session cookie, so a login survives reloads.
+  useEffect(() => {
+    fetch('/api/me')
+      .then((res) => (res.ok ? res.json() : { user: null })) // 401 just means "not logged in"
+      .then((data) => setMe(data.user))
+      .catch((err) => {
+        console.error(err);
+        setMe(null); // backend unreachable: show the Login link
+      });
+  }, []);
+
+  // Logged-in users have no reason to see the login/register forms send them home.
+  // replace() keeps /login out of history, so Back doesn't bounce them here again.
+  useEffect(() => {
+    if (me && (Page === Login || Page === Register)) {
+      window.location.replace('/');
+    }
+  }, [me, Page]);
 
   return (
     <div>
+      <nav className="navbar">
+        <h2>Restaurant Reviewer</h2>
+        <ul>
+          <li>
+            {/* aria-current tells screen readers which page is open */}
+            <a href="/" aria-current={Page === Home ? 'page' : undefined}>
+              Home
+            </a>
+          </li>
+          {/* "/#..." instead of "#..." so these also work from /login or a profile page */}
+          <li>
+            <a href="/#restaurants">Restaurants</a>
+          </li>
+          <li>
+            <a href="/#reviews">Reviews</a>
+          </li>
+          {/* Nothing until /api/me answers, so a logged-in user never sees "Login" flash */}
+          {me === null && (
+            <li>
+              <a href="/login" aria-current={Page === Login ? 'page' : undefined}>
+                Login
+              </a>
+            </li>
+          )}
+          {me && (
+            <>
+              <li>
+                <a href={myProfile} aria-current={path === myProfile ? 'page' : undefined}>
+                  Profile
+                </a>
+              </li>
+              <li>
+                <button type="button" className="nav-button" onClick={handleLogout}>
+                  Logout
+                </button>
+              </li>
+            </>
+          )}
+        </ul>
+      </nav>
+
       <Page />
       <footer>
         <p>© 2026 Restaurant Reviewer. All rights reserved.</p>
