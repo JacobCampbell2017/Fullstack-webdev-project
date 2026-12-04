@@ -14,5 +14,10 @@
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
     "eslint-config-airbnb-extended": "^3.3.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
   }
 }

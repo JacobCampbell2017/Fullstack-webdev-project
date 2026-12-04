@@ -1,4 +1,4 @@
-* {
+/* * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -8,8 +8,8 @@
 body {
   background-color: #f8f8f8;
   color: #333;
-}
-h1,
+} */
+/* h1,
 h2,
 h3,
 h4,
@@ -18,16 +18,16 @@ h6,
 a,
 p {
   color: #333;
-}
-.navbar {
+} */
+/* .navbar {
   background-color: #d35400;
   color: white;
   display: flex;
   justify-content: space-between;
   padding: 15px 40px;
-}
+} */
 
-.navbar ul {
+/* .navbar ul {
   display: flex;
   list-style: none;
   gap: 20px;
@@ -51,9 +51,9 @@ p {
 .hero p {
   font-size: 18px;
   margin-bottom: 20px;
-}
+} */
 
-.hero input {
+/* .hero input {
   padding: 10px;
   width: 300px;
   border: 1px solid #ccc;
@@ -105,7 +105,7 @@ p {
 .navbar a {
   color: inherit;
   text-decoration: none;
-}
+} */
 
 /* Login/Register only: give the heading a full-height line so the "g" doesn't touch the form */
 .auth-page h1 {
@@ -139,55 +139,23 @@ p {
   color: #d32f2f;
 }
 
-footer {
+/* footer {
   margin-top: 40px;
   padding: 20px;
   text-align: center;
   background-color: #d35400;
   color: white;
-}
-.card img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
+} */
 
-.card button {
-  margin-top: 10px;
-  padding: 10px 15px;
-  border: none;
-  background: #d35400;
-  color: white;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.card button:hover {
-  background: #a84300;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  transition: 0.3s;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
-}
-.categories {
-  text-align: center;
-  padding: 40px;
-  background: white;
-}
-
-.category-list {
+/* .category-list {
   display: flex;
   justify-content: center;
   gap: 15px;
   flex-wrap: wrap;
   margin-top: 20px;
-}
+} */
 
-.category-list button {
+/* .category-list button {
   padding: 12px 20px;
   border: none;
   border-radius: 25px;
@@ -195,7 +163,7 @@ footer {
   color: white;
   cursor: pointer;
   transition: 0.3s;
-}
+} */
 
 .category-list button:hover {
   background: #a84300;
