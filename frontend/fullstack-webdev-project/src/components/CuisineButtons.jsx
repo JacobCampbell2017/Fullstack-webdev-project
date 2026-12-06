@@ -11,7 +11,10 @@ function CuisineButtons({
   cuisine,
 }) {
   return (
-    <button type="button" className="btn bg-orange-500 rounded-3xl text-white font-medium py-5 px-5 m-1">
+    <button
+      type="button"
+      className="btn bg-orange-500 rounded-3xl text-white font-medium py-5 px-5 m-1"
+    >
       {cuisine}
     </button>
   );
