@@ -1,22 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 
-import "./App.css";
 import pizza from "./assets/pizza.jpg";
 import burger from "./assets/burger.jpg";
 import sushi from "./assets/sushi.jpg";
 import CuisineButtons from "./components/CuisineButtons";
 import RestaurantCard from "./components/RestaurantCard";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 function Home() {
   const [search, setSearch] = useState("");
 
   return (
     <div>
-      <Navbar />
       <section
         id="home"
         className="flex flex-col items-center bg-[#FFF1DC] px-4 py-16 text-center"
@@ -79,7 +78,7 @@ function Home() {
 
       <section
         id="restaurants"
-        className="feature bg-base-200/40 px-4 py-4 sm:px-6 lg:pb-16"
+        className="feature bg-base-200/40 px-4 py-4 sm:px-6 lg:pb-6"
       >
         <h2 className="text-center text-2xl font-medium pb-4">
           Featured Restaurants
@@ -142,20 +141,56 @@ function Home() {
 // Which component to show for each URL path; anything else shows Home.
 const PAGES = { "/login": Login, "/register": Register };
 
+// Ends the session on the server, then sends the user back to the login page.
+async function handleLogout() {
+  try {
+    const res = await fetch("/api/logout", { method: "POST" });
+    if (!res.ok) {
+      throw new Error(`Logout failed with status ${res.status}`);
+    }
+    window.location.href = "/login";
+  } catch (err) {
+    console.error(err);
+    // eslint-disable-next-line no-alert
+    alert("Could not log out. Try again.");
+  }
+}
+
 function App() {
   // Current URL path without a trailing slash, so /login/ also matches '/login'.
   const path = window.location.pathname.replace(/\/+$/, "");
   // /users/<name> can't be an exact key in PAGES, so it's matched by its start.
   const Page = PAGES[path] || (path.startsWith("/users/") ? Profile : Home);
+  // Who is logged in: undefined while checking, null if nobody, else { id, username, user_role }.
+  const [me, setMe] = useState(undefined);
+  const myProfile = me && `/users/${encodeURIComponent(me.username)}`;
+
+  // Runs once on page load. The browser sends the session cookie, so a login survives reloads.
+  useEffect(() => {
+    fetch("/api/me")
+      .then((res) => (res.ok ? res.json() : { user: null })) // 401 just means "not logged in"
+      .then((data) => setMe(data.user))
+      .catch((err) => {
+        console.error(err);
+        setMe(null); // backend unreachable: show the Login link
+      });
+  }, []);
+
+  // Logged-in users have no reason to see the login/register forms send them home.
+  // replace() keeps /login out of history, so Back doesn't bounce them here again.
+  useEffect(() => {
+    if (me && (Page === Login || Page === Register)) {
+      window.location.replace("/");
+    }
+  }, [me, Page]);
 
   return (
     <div className="flex min-h-screen flex-col">
-      <main className="flex-1">
+      <main className="flex-1 pb-0">
+        <Navbar me={me} myProfile={myProfile} onLogout={handleLogout} />
         <Page />
       </main>
-      <footer className="flex h-20 items-center justify-center bg-orange-500 px-4 text-center text-white">
-        <p>© 2026 Restaurant Reviewer. All rights reserved.</p>
-      </footer>
+      <Footer isHome={path === "/"} />
     </div>
   );
 }

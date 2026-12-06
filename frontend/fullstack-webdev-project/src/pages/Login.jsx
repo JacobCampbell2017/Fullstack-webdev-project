@@ -1,6 +1,5 @@
-// Login page (/login): email + password form that checks the account with the backend.
+// Login page (/login): username-or-email + password form that checks the account with the backend.
 import { useState } from "react";
-import Navbar from "../components/Navbar";
 
 // Renders the login form and shows the server's reply below the button.
 export default function Login() {
@@ -18,14 +17,14 @@ export default function Login() {
     // Save the form now: React sets event.currentTarget to null once we `await` below.
     const form = event.currentTarget;
     // FormData reads each input by its `name` attribute.
-    const { email, password } = Object.fromEntries(new FormData(form));
+    const { login, password } = Object.fromEntries(new FormData(form));
     setIsSubmitting(true);
     try {
       // `/api` is forwarded to the backend by the proxy in vite.config.js.
       const res = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ login, password }),
       });
       const data = await res.json();
       // res.ok is true for 2xx statuses; otherwise the backend sends { error }.
@@ -36,7 +35,7 @@ export default function Login() {
       }
       setMessage(data.error);
       setIsError(true);
-      // Like most sites: keep the email, clear the password and put the cursor back in it.
+      // Resets password box like most sites
       form.elements.password.value = "";
       form.elements.password.focus();
     } catch (err) {
@@ -51,43 +50,44 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <div className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className=" bg-[#FFF1DC] card w-full max-w-lg overflow-hidden border border-base-300 shadow-sm px-6 py-20 transition-shadow duration-200 hover:shadow-lg">
-          <h1 className="card-title justify-center font-bold text-2xl -translate-y-8">
-            Discover. Dine. Review.
+    <div className="flex flex-col justify-center">
+      <div className="flex flex-1 items-center justify-center mt-15 px-4 py-8">
+        <div className="card w-full max-w-md border border-base-300 bg-[#FFF1DC] p-10 shadow-sm">
+          <h1 className="card-title mb-4 justify-center text-center text-2xl font-bold">
+            Log in
           </h1>
-          <form
-            className="card login-form translate-y-1.5"
-            onSubmit={handleSubmit}
-          >
-            <label htmlFor="login-email" className="font-medium">
-              Email
+          <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
+            <label
+              htmlFor="login-id"
+              className="flex flex-col gap-2 font-medium"
+            >
+              Username or email
               <input
-                id="login-email"
-                name="email"
-                type="email"
+                id="login-id"
+                name="login"
                 autoComplete="username"
-                className="bg-white rounded-lg py-2 border border-gray-400"
+                className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2"
                 required
               />
             </label>
-            <label htmlFor="login-password" className="font-medium">
+            <label
+              htmlFor="login-password"
+              className="flex flex-col gap-2 font-medium"
+            >
               Password
               <input
                 id="login-password"
                 name="password"
                 type="password"
                 autoComplete="current-password"
-                className="bg-white rounded-lg py-2 border border-gray-400"
+                className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2"
                 required
               />
             </label>
-            <div>
+            <div className="flex flex-col gap-2">
               <button
                 type="submit"
-                className="font-bold bg-orange-500 transition-shadow duration-200 hover:shadow-lg hover:bg-orange-600 cursor-pointer py-2 rounded-xl"
+                className="w-full cursor-pointer rounded-xl bg-orange-500 py-2 font-bold transition-shadow duration-200 hover:bg-orange-600 hover:shadow-lg"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Logging in…" : "Log in"}
@@ -100,7 +100,7 @@ export default function Login() {
                 {message}
               </p>
             </div>
-            <p className="text-center translate-y-1">
+            <p className="text-center">
               No account?
               {/* explicit space; the linter wants text and link on separate lines */}{" "}
               <a

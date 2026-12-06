@@ -43,6 +43,14 @@ curl -fsS http://localhost:5001/api/health
 
 The health endpoint returns `{"db":"ok"}` if it is successfully running. To stop MySQL and keep its data, run `docker compose --env-file backend/.env down`.
 
+## Accounts & Admin
+
+New accounts get the `user` role. Create the admin account (credentials come from `ADMIN_*` in `backend/.env`; `admin` / `admin` in `.env.example`, local dev only):
+
+```bash
+npm --prefix backend run create-admin
+```
+
 ## Code Style & Linting
 
 All JavaScript follows the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript), enforced by [ESLint 9](https://eslint.org/) using [`eslint-config-airbnb-extended`](https://www.npmjs.com/package/eslint-config-airbnb-extended). Every pull request to `main` is linted automatically by GitHub Actions (`.github/workflows/lint.yml`), and lint errors fail the check.

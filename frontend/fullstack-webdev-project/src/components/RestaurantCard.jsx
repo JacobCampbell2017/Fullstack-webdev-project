@@ -1,8 +1,10 @@
+// Components are reusable UI blocks that you can use throughout your code
+// Any time you alter the component here, it also alters all the components
+// you use throughout the frontend.
+
+// This component is for the restaurant cards that are displayed in the
+// homepage (and temporarily the profile page).
 function RestaurantCard({
-  // These are props (properties)
-  // They're very similar to function arguments/variables
-  // Basically, they read data into the prop and display it
-  // onto the component as shown below
   id,
   image,
   name,
@@ -14,7 +16,6 @@ function RestaurantCard({
 }) {
   // Function to handle what is displayed when 'View Details' button is pressed
   const handleViewDetails = () => {
-    // eslint-disable-next-line no-alert
     alert(`${name}
 
 Location: ${location}
@@ -36,7 +37,7 @@ Open Until: ${hours}`);
         />
       </figure>
 
-      <div className="card-body flex h-full flex-col gap-1 p-5 text-left">
+      <div className="card-body flex h-full flex-col gap-1 p-4 text-left">
         <h3 className="card-title text-lg">{name}</h3>
 
         <p className="text-sm text-base-content/70">📍 {location}</p>

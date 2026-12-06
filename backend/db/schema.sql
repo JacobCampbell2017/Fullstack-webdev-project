@@ -8,8 +8,10 @@ CREATE TABLE IF NOT EXISTS users (
   username VARCHAR(50) NOT NULL UNIQUE,
   email VARCHAR(255) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  user_role VARCHAR(20) NOT NULL DEFAULT 'user'
+  -- New accounts are user; admin is set with npm run create-admin.
+  -- ENUM makes MySQL reject typos like 'Admin' that would silently fail the admin check.
+  user_role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS restaurants (
