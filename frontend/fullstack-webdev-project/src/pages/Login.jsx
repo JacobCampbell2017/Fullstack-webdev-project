@@ -1,10 +1,10 @@
 // Login page (/login): username-or-email + password form that checks the account with the backend.
-import { useState } from "react";
+import { useState } from 'react';
 
 // Renders the login form and shows the server's reply below the button.
 export default function Login() {
   // Text shown under the button: a welcome message or an error.
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState('');
   // True when `message` is an error, so it can be shown in red.
   const [isError, setIsError] = useState(false);
   // True while waiting for the server, so the button can't be clicked twice.
@@ -21,9 +21,9 @@ export default function Login() {
     setIsSubmitting(true);
     try {
       // `/api` is forwarded to the backend by the proxy in vite.config.js.
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ login, password }),
       });
       const data = await res.json();
@@ -36,12 +36,12 @@ export default function Login() {
       setMessage(data.error);
       setIsError(true);
       // Resets password box like most sites
-      form.elements.password.value = "";
+      form.elements.password.value = '';
       form.elements.password.focus();
     } catch (err) {
       console.error(err);
       // fetch only throws on network failure (e.g. backend not running).
-      setMessage("Could not reach the server.");
+      setMessage('Could not reach the server.');
       setIsError(true);
     } finally {
       // Runs after success or failure, so the button always comes back.
@@ -87,22 +87,25 @@ export default function Login() {
             <div className="flex flex-col gap-2">
               <button
                 type="submit"
-                className="w-full cursor-pointer rounded-xl bg-orange-500 py-2 font-bold transition-shadow duration-200 hover:bg-orange-600 hover:shadow-lg"
+                className="w-full cursor-pointer rounded-xl bg-orange-500 py-2 font-bold
+                transition-shadow duration-200 hover:bg-orange-600 hover:shadow-lg"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Logging in…" : "Log in"}
+                {isSubmitting ? 'Logging in…' : 'Log in'}
               </button>
-              {/* "alert" makes screen readers announce errors right away; "status" waits politely */}
+              {/* "alert" makes screen readers announce errors right away; "status" waits politely
+               */}
               <p
-                role={isError ? "alert" : "status"}
-                className={isError ? "form-error" : undefined}
+                role={isError ? 'alert' : 'status'}
+                className={isError ? 'form-error' : undefined}
               >
                 {message}
               </p>
             </div>
             <p className="text-center">
               No account?
-              {/* explicit space; the linter wants text and link on separate lines */}{" "}
+              {/* explicit space; the linter wants text and link on separate lines */}
+              {' '}
               <a
                 href="/register"
                 className="font-semibold text-blue-500 underline"

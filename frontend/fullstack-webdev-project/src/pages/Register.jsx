@@ -1,10 +1,10 @@
 // Register page (/register): form that creates a new account in the database.
-import { useState } from "react";
+import { useState } from 'react';
 
 // Renders the sign-up form and shows the server's reply below the button.
 export default function Register() {
   // Error shown under the button (e.g. email already used). Success redirects instead.
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState('');
   // True while waiting for the server, so the button can't be clicked twice.
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -19,9 +19,9 @@ export default function Register() {
     setIsSubmitting(true);
     try {
       // `/api` is forwarded to the backend by the proxy in vite.config.js.
-      const res = await fetch("/api/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, email, password }),
       });
       const data = await res.json();
@@ -35,7 +35,7 @@ export default function Register() {
     } catch (err) {
       console.error(err);
       // fetch only throws on network failure (e.g. backend not running).
-      setMessage("Could not reach the server.");
+      setMessage('Could not reach the server.');
     } finally {
       // Runs after success or failure, so the button always comes back.
       setIsSubmitting(false);
@@ -96,7 +96,8 @@ export default function Register() {
             <div>
               <button
                 type="submit"
-                className="w-full cursor-pointer rounded-xl bg-orange-500 py-2 my-4 font-bold transition-shadow duration-200 hover:bg-orange-600 hover:shadow-lg"
+                className="w-full cursor-pointer rounded-xl bg-orange-500 py-2 my-4 font-bold
+                transition-shadow duration-200 hover:bg-orange-600 hover:shadow-lg"
               >
                 Create account
               </button>
@@ -105,7 +106,8 @@ export default function Register() {
             </div>
             <p className="text-center">
               Already have an account?
-              {/* explicit space; the linter wants text and link on separate lines */}{" "}
+              {/* explicit space; the linter wants text and link on separate lines */}
+              {' '}
               <a
                 href="/login"
                 className="font-semibold text-blue-500 underline"

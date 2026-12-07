@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 // Components are reusable UI blocks that you can use throughout your code
 // Any time you alter the component here, it also alters all the components
 // you use throughout the frontend.
@@ -27,7 +29,8 @@ Open Until: ${hours}`);
   return (
     <article
       id={id}
-      className="card h-full w-full overflow-hidden border border-base-300 bg-base-100 shadow-sm transition-shadow duration-200 hover:shadow-lg"
+      className="card h-full w-full overflow-hidden border border-base-300 bg-base-100
+      shadow-sm transition-shadow duration-200 hover:shadow-lg"
     >
       <figure className="h-48 w-full shrink-0 overflow-hidden">
         <img
@@ -40,8 +43,14 @@ Open Until: ${hours}`);
       <div className="card-body flex h-full flex-col gap-1 p-4 text-left">
         <h3 className="card-title text-lg">{name}</h3>
 
-        <p className="text-sm text-base-content/70">📍 {location}</p>
-        <p className="text-sm text-base-content/70">⏰ {hours}</p>
+        <p className="text-sm text-base-content/70">
+          📍
+          {location}
+        </p>
+        <p className="text-sm text-base-content/70">
+          ⏰
+          {hours}
+        </p>
 
         <div className="mt-2 flex items-center justify-between">
           <span className="badge bg-yellow-400 badge-sm gap-1">
@@ -65,5 +74,16 @@ Open Until: ${hours}`);
     </article>
   );
 }
+
+RestaurantCard.propTypes = {
+  id: PropTypes.string.isRequired,
+  image: PropTypes.string.isRequired,
+  name: PropTypes.string.isRequired,
+  location: PropTypes.string.isRequired,
+  hours: PropTypes.string.isRequired,
+  rating: PropTypes.string.isRequired,
+  ratingStars: PropTypes.string.isRequired,
+  cuisine: PropTypes.string.isRequired,
+};
 
 export default RestaurantCard;

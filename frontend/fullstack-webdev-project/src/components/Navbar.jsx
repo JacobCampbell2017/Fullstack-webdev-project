@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 // Components are reusable UI blocks that you can use throughout your code
 // Any time you alter the component here, it also alters all the components
 // you use throughout the frontend.
@@ -10,20 +12,21 @@ function Navbar({ me, myProfile, onLogout }) {
     <nav className="navbar bg-orange-500 px-4 py-0.5 text-white shadow-md sm:px-6">
       {/* Navbar Brand/Icon */}
       <div className="flex-1">
-        <a className="px-0 text-lg sm:text-xl font-semibold cursor-pointer">
+        <h1 className="px-0 text-lg sm:text-xl font-semibold cursor-pointer">
           Restaurant Reviewer
-        </a>
+        </h1>
       </div>
       {/* Mobile menu */}
       <div className="dropdown dropdown-end sm:hidden">
         {/* Dropdown menu icon */}
-        <button tabIndex={0} role="button" className="btn btn-ghost text-white">
+        <button type="button" tabIndex={0} className="btn btn-ghost text-white">
           ☰
         </button>
         {/* Menu buttons in dropdown menu */}
         <ul
           tabIndex={-1}
-          className="dropdown-content menu bg-stone-100 rounded-box z-1 w-52 p-2 shadow-sm text-black"
+          className="dropdown-content menu bg-stone-100 rounded-box z-1 w-52 p-2
+          shadow-sm text-black"
         >
           <li>
             <a href="/" className="rounded-xl">
@@ -40,7 +43,8 @@ function Navbar({ me, myProfile, onLogout }) {
             <li>
               <a
                 href="/login"
-                className="text-orange-500 px-4 py-2 rounded-xl font-semibold hover:bg-orange-200 transition-colors"
+                className="text-orange-500 px-4 py-2 rounded-xl font-semibold hover:bg-orange-200
+                transition-colors"
               >
                 Login
               </a>
@@ -57,7 +61,8 @@ function Navbar({ me, myProfile, onLogout }) {
               <li>
                 <button
                   type="button"
-                  className="text-orange-500 py-2 rounded-xl font-semibold hover:bg-orange-200 transition-colors"
+                  className="text-orange-500 py-2 rounded-xl font-semibold hover:bg-orange-200
+                  transition-colors"
                   onClick={onLogout}
                 >
                   Logout
@@ -86,7 +91,8 @@ function Navbar({ me, myProfile, onLogout }) {
             <li>
               <a
                 href="/login"
-                className="bg-white text-orange-500 px-4 py-1.5 rounded-xl font-semibold hover:bg-orange-200 transition-colors"
+                className="bg-white text-orange-500 px-4 py-1.5 rounded-xl font-semibold
+                 hover:bg-orange-200 transition-colors"
               >
                 Login
               </a>
@@ -106,7 +112,8 @@ function Navbar({ me, myProfile, onLogout }) {
               <li>
                 <button
                   type="button"
-                  className="bg-white text-orange-500 px-4 py-1.5 rounded-xl font-semibold hover:bg-orange-200 transition-colors"
+                  className="bg-white text-orange-500 px-4 py-1.5 rounded-xl font-semibold
+                   hover:bg-orange-200 transition-colors"
                   onClick={onLogout}
                 >
                   Logout
@@ -119,5 +126,15 @@ function Navbar({ me, myProfile, onLogout }) {
     </nav>
   );
 }
+
+Navbar.propTypes = {
+  me: PropTypes.shape({
+    id: PropTypes.number,
+    username: PropTypes.string,
+    user_role: PropTypes.oneOf(['user', 'admin']),
+  }).isRequired,
+  myProfile: PropTypes.string.isRequired,
+  onLogout: PropTypes.func.isRequired,
+};
 
 export default Navbar;

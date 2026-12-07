@@ -1,29 +1,25 @@
 // Profile page (/users/:username): public profile info. Logout lives in the navbar.
-import { useEffect, useState } from "react";
-import RestaurantCard from "../components/RestaurantCard";
-import sushi from "../assets/sushi.jpg";
+import { useEffect, useState } from 'react';
+import { Style, Avatar } from '@dicebear/core';
+import definition from '@dicebear/styles/line-face.json';
+import RestaurantCard from '../components/RestaurantCard';
+import sushi from '../assets/sushi.jpg';
 
 // For the avatars on the profile page
-import { Style, Avatar } from "@dicebear/core";
-import definition from "@dicebear/styles/line-face.json" with { type: "json" };
 
 export default function Profile() {
   // "/users/jacob" -> "jacob". Left URL-encoded on purpose; it goes straight into a URL below.
-  const username = window.location.pathname.split("/")[2];
+  const username = window.location.pathname.split('/')[2];
   // { username, joinedAt } from the server, or null while loading.
   const [profile, setProfile] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   // Randomized avatar depending on the user's username
   const style = new Style(definition);
   const avatar = new Avatar(style, {
-    backgroundColor: ["ffe3ea", "e3edff", "e2f5e9", "fdf1d4", "efe6ff"],
+    backgroundColor: ['ffe3ea', 'e3edff', 'e2f5e9', 'fdf1d4', 'efe6ff'],
     borderRadius: 50,
-    // Chaining operator
-    // If username is undefined or null, evaluates to undefined 
-    // instead of throwing an error and stopping the rendering 
-    // of the page. 
-    seed: `${profile?.username}`,
+    seed: username,
   });
   // Creates an encoded image URL to display as the profile picture
   const svg = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(avatar.toString())}`;
@@ -41,7 +37,7 @@ export default function Profile() {
         setProfile(profileData.user);
       } catch (err) {
         console.error(err);
-        setError("Could not reach the server.");
+        setError('Could not reach the server.');
       }
     }
     load();
@@ -67,40 +63,45 @@ export default function Profile() {
 
   return (
     <main className="">
-      <div className="my-4 flex h-[calc(100vh-8.5rem)] min-h-0 flex-col px-4 md:flex-row md:items-start md:px-8">
+      <div
+        className="my-4 flex h-[calc(100vh-8.5rem)] min-h-0 flex-col px-4 md:flex-row
+      md:items-start md:px-8"
+      >
         {/* Desktop view */}
         {/* This is the profile information
-            * Profile picture
-            * Reviews
-            * Likes
-            * Member since ...
-        */}
-        <aside className="mb-4 hidden w-full shrink-0 flex-col items-center md:flex md:h-full md:w-40">
+         * Profile picture
+         * Reviews
+         * Likes
+         * Member since ...
+         */}
+        <aside
+          className="mb-4 hidden w-full shrink-0 flex-col items-center md:flex
+        md:h-full md:w-40"
+        >
           <img
             src={svg}
             alt={`${profile.username}'s avatar`}
             className="size-50 rounded-lg"
           />
-          <h1 className="text-center text-2xl font-bold">
-            {profile.username}
-          </h1>
+          <h1 className="text-center text-2xl font-bold">{profile.username}</h1>
           <div className="mt-2 h-px w-32 bg-neutral-300 opacity-60" />
           <p className="my-6 -translate-x-6">* Reviews</p>
           <p className="-mt-4 -translate-x-8.5">* Likes</p>
           <p className="mt-auto text-center font-extralight text-xs">
-            Member since<br></br>
+            Member since
+            <br />
             {new Date(profile.joinedAt).toLocaleDateString()}
           </p>
         </aside>
 
         {/* Vertical divider for desktop view */}
         <div className="hidden h-full w-px shrink-0 bg-neutral-300 opacity-25 md:ml-8 md:block" />
-        
+
         {/* Only the review list scrolls. The profile sidebar stays in place */}
         <div className="min-h-0 min-w-0 flex-1 overflow-y-auto pr-2 md:ml-10 md:h-full">
           {/* Mobile view */}
           {/* Page flow changed. Profile information is displayed at the top of the page and as you
-              scroll the reviews move up normally and profile information goes out of view. 
+              scroll the reviews move up normally and profile information goes out of view.
            */}
           <div className="flex w-full shrink-0 flex-col items-center text-center md:hidden">
             <img
@@ -115,7 +116,8 @@ export default function Profile() {
             <p className="my-6 text-lg">* Reviews</p>
             <p className="-mt-5 -translate-x-2.5 text-lg">* Likes</p>
             <p className="mt-6 my-4 text-center text-xs font-extralight">
-              Member since<br></br>
+              Member since
+              <br />
               {new Date(profile.joinedAt).toLocaleDateString()}
             </p>
           </div>
@@ -135,7 +137,8 @@ export default function Profile() {
               detailsRating={4.9}
               detailsCuisine="Japanese"
               detailsHours="9 PM"
-            />{" "}
+            />
+            {' '}
             <RestaurantCard
               id="sushi-card"
               image={sushi}
@@ -150,7 +153,8 @@ export default function Profile() {
               detailsRating={4.9}
               detailsCuisine="Japanese"
               detailsHours="9 PM"
-            />{" "}
+            />
+            {' '}
             <RestaurantCard
               id="sushi-card"
               image={sushi}
@@ -165,7 +169,8 @@ export default function Profile() {
               detailsRating={4.9}
               detailsCuisine="Japanese"
               detailsHours="9 PM"
-            />{" "}
+            />
+            {' '}
           </div>
         </div>
       </div>
