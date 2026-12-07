@@ -1,10 +1,12 @@
 require('dotenv').config(); // load backend/.env into process.env before anything reads it
+const cors = require('cors');
 const express = require('express');
 const session = require('express-session');
 const db = require('./db');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const restaurantRoutes = require('./routes/restaurants');
+const reviewRoutes = require('./routes/reviews');
 
 // Stop right away instead of running with no way to sign session cookies.
 if (!process.env.SESSION_SECRET) {
@@ -12,6 +14,7 @@ if (!process.env.SESSION_SECRET) {
 }
 
 const app = express();
+app.use(cors());
 const PORT = process.env.PORT || 5001;
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -36,6 +39,7 @@ app.use('/api', authRoutes);
 app.use('/api/users', userRoutes);
 // Connects api prefix with restaurant routes
 app.use('/api', restaurantRoutes);
+app.use('/api', reviewRoutes);
 
 // Check database connection
 app.get('/api/health', async (req, res) => {
