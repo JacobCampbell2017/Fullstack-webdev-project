@@ -10,6 +10,34 @@ import sushi from './assets/sushi.jpg';
 
 function Home() {
   const [search, setSearch] = useState('');
+  const [name, setName] = useState('');
+const [rating, setRating] = useState(5);
+const [review, setReview] = useState('');
+
+const handleSubmit = async () => {
+  alert("Button clicked!");
+
+  try {
+    const response = await fetch("http://localhost:5001/api/reviews", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        user_id: 1,
+        restaurant_id: 1,
+        rating,
+        body: review,
+      }),
+    });
+
+    const data = await response.json();
+    alert(data.message);
+  } catch (err) {
+    console.error(err);
+    alert(err.message);
+  }
+};
 
   return (
     <div>
@@ -141,9 +169,70 @@ function Home() {
           </div>
         </div>
       </section>
+
+   <section id="reviews" className="reviews">
+  <h2>Latest Reviews</h2>
+<h3>Add a Review</h3>
+
+<input
+  type="text"
+  placeholder="Your name"
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+/>
+
+
+<select
+  value={rating}
+  onChange={(e) => setRating(e.target.value)}
+>
+  <option value="5">5 ⭐</option>
+  <option value="4">4 ⭐</option>
+  <option value="3">3 ⭐</option>
+  <option value="2">2 ⭐</option>
+  <option value="1">1 ⭐</option>
+</select>
+
+<textarea
+  placeholder="Write your review..."
+  value={review}
+  onChange={(e) => setReview(e.target.value)}
+></textarea>
+
+<button onClick={handleSubmit}>
+  Submit Review
+</button>
+
+  <div className="cards">
+    <div className="card">
+      <h3>🍣 Sushi World</h3>
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>"Amazing sushi! Fresh fish and excellent service."</p>
+      <p><strong>- John</strong></p>
     </div>
-  );
+
+    <div className="card">
+      <h3>🍕 Mario's Pizza</h3>
+      <p>⭐⭐⭐⭐</p>
+      <p>"Great pizza and friendly staff."</p>
+      <p><strong>- Sarah</strong></p>
+    </div>
+
+    <div className="card">
+      <h3>🍔 Burger House</h3>
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>"One of the best burgers in town!"</p>
+      <p><strong>- Mike</strong></p>
+    </div>
+  </div>
+</section>
+
+</div>
+);
 }
+
+
+
 
 // Which component to show for each URL path; anything else shows Home.
 const PAGES = { '/login': Login, '/register': Register };
@@ -192,6 +281,8 @@ function App() {
   }, [me, Page]);
 
   return (
+   
+
     <div>
       <nav className="navbar">
         <h2>Restaurant Reviewer</h2>
