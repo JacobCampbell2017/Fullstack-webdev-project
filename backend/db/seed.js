@@ -22,7 +22,7 @@ const RESTAURANTS = [
     'Hillsboro',
     '123 Main St',
     'Italian',
-    null,
+    '/images/pizza.jpg',
   ],
   [
     1,
@@ -30,7 +30,7 @@ const RESTAURANTS = [
     'Beaverton',
     '45 Canyon Rd',
     'American',
-    null,
+    '/images/burger.jpg',
   ],
   [
     3,
@@ -38,7 +38,7 @@ const RESTAURANTS = [
     'Hillsboro',
     '88 Baseline Rd',
     'Japanese',
-    null,
+    '/images/sushi.jpg',
   ],
   [1, 'Taco Loco', 'Portland', '900 Burnside St', 'Mexican', null],
   [2, 'Pho Real', 'Portland', '12 Division St', 'Vietnamese', null],
@@ -93,15 +93,18 @@ async function seed() {
   ]);
 
   const reviewers = ['demo', 'alice', 'bob', 'carol'];
-  const reviews = Array.from({ length: 32 }, (_, i) => [
-    userIds[reviewers[i % reviewers.length]],
-    restaurantIds[i % restaurantIds.length],
+  // Every reviewer reviews every restaurant once (schema allows one review per pair).
+  const pairs = reviewers.flatMap((username) => restaurantIds.map((id) => [username, id]));
+  const reviews = pairs.map(([username, restaurantId], i) => [
+    userIds[username],
+    username,
+    restaurantId,
     (i % 5) + 1,
     COMMENTS[i % COMMENTS.length],
     new Date(Date.now() - i * 60 * 60 * 1000),
   ]);
   await db.query(
-    'INSERT INTO reviews (user_id, restaurant_id, rating, body, created_at) VALUES ?',
+    'INSERT INTO reviews (user_id, username, restaurant_id, rating, body, created_at) VALUES ?',
     [reviews],
   );
 
