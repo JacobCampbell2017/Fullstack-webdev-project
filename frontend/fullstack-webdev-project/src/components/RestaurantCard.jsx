@@ -64,12 +64,13 @@ function RestaurantCard({
         }),
       });
 
+      const data = await response.json();
       if (!response.ok) {
-        console.error('Failed to post your review');
+        // e.g. "You already reviewed this restaurant"
+        alert(data.message || 'Failed to post your review');
         return;
       }
 
-      const data = await response.json();
       await getReviews();
       setReview('');
       alert(data.message);
