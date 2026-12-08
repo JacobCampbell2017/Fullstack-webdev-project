@@ -14,7 +14,10 @@ if (!process.env.SESSION_SECRET) {
 }
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true,
+}));
 const PORT = process.env.PORT || 5001;
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 

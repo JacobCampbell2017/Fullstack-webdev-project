@@ -13,7 +13,9 @@ export default function Register() {
     // Stop the browser's default submit, which would reload the page with the password in the URL.
     event.preventDefault();
     // FormData reads each input by its `name` attribute.
-    const { username, email, password } = Object.fromEntries(new FormData(event.currentTarget));
+    const { username, email, password } = Object.fromEntries(
+      new FormData(event.currentTarget),
+    );
     setIsSubmitting(true);
     try {
       // `/api` is forwarded to the backend by the proxy in vite.config.js.
@@ -41,51 +43,81 @@ export default function Register() {
   }
 
   return (
-    <main className="hero auth-page">
-      <h1>Create account</h1>
-      <form className="card login-form" onSubmit={handleSubmit}>
-        <label htmlFor="register-username">
-          Username
-          {/* Same rule as backend/src/validation.js; the browser checks it before sending */}
-          <input
-            id="register-username"
-            name="username"
-            autoComplete="username"
-            pattern="[A-Za-z0-9_]{3,30}"
-            title="3-30 characters: letters, numbers or underscores"
-            required
-          />
-        </label>
-        <label htmlFor="register-email">
-          Email
-          <input id="register-email" name="email" type="email" autoComplete="email" required />
-        </label>
-        <label htmlFor="register-password">
-          Password
-          <input
-            id="register-password"
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            required
-          />
-        </label>
-        <div>
-          <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Creating account…' : 'Create account'}
-          </button>
-          {/* "alert" makes screen readers announce errors right away; "status" waits politely */}
-          <p role={message ? 'alert' : 'status'} className={message ? 'form-error' : undefined}>
-            {message}
-          </p>
+    <div className="flex flex-col justify-center">
+      <div className="flex flex-1 items-center justify-center mt-35 px-4 py-6">
+        <div className="card w-full max-w-md border border-base-300 bg-[#FFF1DC] p-10 shadow-sm">
+          <h1 className="card-title mb-4 justify-center text-center text-2xl font-bold">
+            Create account
+          </h1>
+          <form className="card" onSubmit={handleSubmit}>
+            <label
+              htmlFor="register-username"
+              className="flex flex-col gap-2 font-medium"
+            >
+              Username
+              <input
+                id="register-username"
+                name="username"
+                autoComplete="username"
+                pattern="[A-Za-z0-9_]{3,30}"
+                title="3-30 characters: letters, numbers or underscores"
+                className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2"
+                required
+              />
+            </label>
+            <label
+              htmlFor="register-email"
+              className="flex flex-col gap-2 font-medium py-2"
+            >
+              Email
+              <input
+                id="register-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2"
+                required
+              />
+            </label>
+            <label
+              htmlFor="register-password"
+              className="flex flex-col gap-2 font-medium"
+            >
+              Password
+              <input
+                id="register-password"
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2"
+                required
+              />
+            </label>
+            <div>
+              <button
+                type="submit"
+                className="w-full cursor-pointer rounded-xl bg-orange-500 py-2 my-4 font-bold
+                transition-shadow duration-200 hover:bg-orange-600 hover:shadow-lg"
+              >
+                Create account
+              </button>
+              {/* role="status" makes screen readers announce the message */}
+              <p role="status">{message}</p>
+            </div>
+            <p className="text-center">
+              Already have an account?
+              {/* explicit space; the linter wants text and link on separate lines */}
+              {' '}
+              <a
+                href="/login"
+                className="font-semibold text-blue-500 underline"
+              >
+                Log in
+              </a>
+            </p>
+          </form>
         </div>
-        <p>
-          Already have an account?
-          {/* explicit space; the linter wants text and link on separate lines */}
-          {' '}
-          <a href="/login">Log in</a>
-        </p>
-      </form>
-    </main>
+      </div>
+    </div>
   );
 }

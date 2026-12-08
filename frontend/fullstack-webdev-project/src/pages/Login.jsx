@@ -50,39 +50,72 @@ export default function Login() {
   }
 
   return (
-    <main className="hero auth-page">
-      <h1>Log in</h1>
-      <form className="card login-form" onSubmit={handleSubmit}>
-        <label htmlFor="login-id">
-          Username or email
-          <input id="login-id" name="login" autoComplete="username" required />
-        </label>
-        <label htmlFor="login-password">
-          Password
-          <input
-            id="login-password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
-        </label>
-        <div>
-          <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Logging in…' : 'Log in'}
-          </button>
-          {/* "alert" makes screen readers announce errors right away; "status" waits politely */}
-          <p role={isError ? 'alert' : 'status'} className={isError ? 'form-error' : undefined}>
-            {message}
-          </p>
+    <div className="flex flex-col justify-center">
+      <div className="flex flex-1 items-center justify-center mt-35 px-4 py-8">
+        <div className="card w-full max-w-md border border-base-300 bg-[#FFF1DC] p-10 shadow-sm">
+          <h1 className="card-title mb-4 justify-center text-center text-2xl font-bold">
+            Log in
+          </h1>
+          <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
+            <label
+              htmlFor="login-id"
+              className="flex flex-col gap-2 font-medium"
+            >
+              Username or email
+              <input
+                id="login-id"
+                name="login"
+                autoComplete="username"
+                className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2"
+                required
+              />
+            </label>
+            <label
+              htmlFor="login-password"
+              className="flex flex-col gap-2 font-medium"
+            >
+              Password
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2"
+                required
+              />
+            </label>
+            <div className="flex flex-col gap-2">
+              <button
+                type="submit"
+                className="w-full cursor-pointer rounded-xl bg-orange-500 py-2 font-bold
+                transition-shadow duration-200 hover:bg-orange-600 hover:shadow-lg"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Logging in…' : 'Log in'}
+              </button>
+              {/* "alert" makes screen readers announce errors right away; "status" waits politely
+               */}
+              <p
+                role={isError ? 'alert' : 'status'}
+                className={isError ? 'form-error' : undefined}
+              >
+                {message}
+              </p>
+            </div>
+            <p className="text-center">
+              No account?
+              {/* explicit space; the linter wants text and link on separate lines */}
+              {' '}
+              <a
+                href="/register"
+                className="font-semibold text-blue-500 underline"
+              >
+                Create one
+              </a>
+            </p>
+          </form>
         </div>
-        <p>
-          No account?
-          {/* explicit space; the linter wants text and link on separate lines */}
-          {' '}
-          <a href="/register">Create one</a>
-        </p>
-      </form>
-    </main>
+      </div>
+    </div>
   );
 }

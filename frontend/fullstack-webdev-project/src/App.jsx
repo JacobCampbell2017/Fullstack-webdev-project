@@ -3,236 +3,173 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
 
-import './App.css';
 import pizza from './assets/pizza.jpg';
 import burger from './assets/burger.jpg';
 import sushi from './assets/sushi.jpg';
+import CuisineButtons from './components/CuisineButtons';
+import RestaurantCard from './components/RestaurantCard';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
 function Home() {
   const [search, setSearch] = useState('');
-  const [name, setName] = useState('');
-const [rating, setRating] = useState(5);
-const [review, setReview] = useState('');
+  const [restaurants, setRestaurants] = useState([]);
 
-const handleSubmit = async () => {
-  alert("Button clicked!");
+  // Runs when someone visits the homepage
+  // Gets all the restaurants from the backend
+  useEffect(() => {
+    async function getRestaurants() {
+      try {
+        const response = await fetch('/api/restaurants');
+        if (!response.ok) {
+          alert('Failed to get restaurants');
+        }
 
-  try {
-    const response = await fetch("http://localhost:5001/api/reviews", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        user_id: 1,
-        restaurant_id: 1,
-        rating,
-        body: review,
-      }),
-    });
-
-    const data = await response.json();
-    alert(data.message);
-  } catch (err) {
-    console.error(err);
-    alert(err.message);
-  }
-};
+        const data = await response.json();
+        setRestaurants(data);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    getRestaurants();
+  }, []);
 
   return (
     <div>
-      {/* The navbar is in App (below) so every page shares it and it knows who is logged in. */}
-      <section id="home" className="hero">
-        <h1>Find the Best Restaurants Near You</h1>
-        <p>Search, explore, and review your favorite restaurants.</p>
+      <section
+        id="home"
+        className="flex flex-col items-center bg-[#FFF1DC] px-4 py-16 text-center"
+      >
+        <h1 className="my-3 text-3xl sm:text-4xl lg:text-5xl font-medium">
+          Find the Best Restaurants Near You
+        </h1>
+        <p className="text-base sm:text-lg lg:text-2xl">
+          Search, explore, and review your favorite restaurants.
+        </p>
 
-        <input
-          type="text"
-          placeholder="Search restaurants..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <button
-          type="button"
-          onClick={() => {
-            if (search.toLowerCase() === 'pizza') {
-              document.getElementById('pizza-card').scrollIntoView({
-                behavior: 'smooth',
-              });
-            } else if (search.toLowerCase() === 'burger') {
-              document.getElementById('burger-card').scrollIntoView({
-                behavior: 'smooth',
-              });
-            } else if (search.toLowerCase() === 'sushi') {
-              document.getElementById('sushi-card').scrollIntoView({
-                behavior: 'smooth',
-              });
-            } else {
-              // eslint-disable-next-line no-alert
-              alert('Restaurant not found.');
-            }
-          }}
+        <div
+          className="mt-4 flex w-full max-w-xl flex-col items-stretch gap-2 sm:flex-row
+        sm:items-center"
         >
-          Search
-        </button>
-      </section>
-      <section className="categories">
-        <h2>Browse by Category</h2>
-
-        <div className="category-list">
-          <button type="button">🍕 Pizza</button>
-          <button type="button">🍔 Burger</button>
-          <button type="button">🍣 Sushi</button>
-          <button type="button">☕ Cafe</button>
-          <button type="button">🥗 Healthy</button>
-          <button type="button">🍜 Asian</button>
+          <input
+            className="h-12 w-full rounded-md border px-4 sm:flex-1 bg-white"
+            type="text"
+            placeholder="Search restaurants..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <button
+            className="btn h-12 w-full rounded-xl bg-orange-500 font-semibold text-white
+            transition-colors hover:bg-orange-400 sm:w-32"
+            type="button"
+            onClick={() => {
+              if (search.toLowerCase() === 'pizza') {
+                document.getElementById('pizza-card').scrollIntoView({
+                  behavior: 'smooth',
+                });
+              } else if (search.toLowerCase() === 'burger') {
+                document.getElementById('burger-card').scrollIntoView({
+                  behavior: 'smooth',
+                });
+              } else if (search.toLowerCase() === 'sushi') {
+                document.getElementById('sushi-card').scrollIntoView({
+                  behavior: 'smooth',
+                });
+              } else {
+                alert('Restaurant not found.');
+              }
+            }}
+          >
+            Search
+          </button>
         </div>
       </section>
 
-      <section id="restaurants" className="featured">
-        <h2>Featured Restaurants</h2>
+      <section className="flex flex-col flex-wrap justify-center px-4">
+        <h2 className="text-center text-2xl font-medium my-4">
+          Browse by Category
+        </h2>
 
-        <div className="cards">
-          <div className="card" id="pizza-card">
-            <img src={pizza} alt="Mario's Pizza" />
-            <h3>🍕 Mario&apos;s Pizza</h3>
-            <p>📍 Hillsboro, OR</p>
-            <p>⏰ Open Until 10 PM</p>
-            <p>⭐⭐⭐⭐⭐ 4.8</p>
-            <p>Italian Cuisine</p>
-            <button
-              type="button"
-              onClick={() => {
-                // eslint-disable-next-line no-alert
-                alert(
-                  `Mario's Pizza
-    
-    Location: Hillsboro, OR
-    Rating: 4.8
-    Cuisine: Italian
-    Open Until 10 PM`,
-                );
-              }}
-            >
-              View Details
-            </button>
-          </div>
-
-          <div className="card">
-            <img src={burger} alt="Burger House" id="burger-card" />
-            <h3>🍔 Burger House</h3>
-            <p>📍 Beaverton, OR</p>
-            <p>⏰ Open Now</p>
-            <p>⭐⭐⭐⭐ 4.5</p>
-            <p>American Cuisine</p>
-            <button
-              type="button"
-              onClick={() => {
-                // eslint-disable-next-line no-alert
-                alert(
-                  `Classic Burger
-    
-    Location: Hillsboro, OR
-    Rating: 4.7
-    Cuisine: American
-    Open Until 11 PM`,
-                );
-              }}
-            >
-              View Details
-            </button>
-          </div>
-
-          <div className="card">
-            <img src={sushi} alt="Sushi World" id="sushi-card" />
-            <h3>🍣 Sushi World</h3>
-            <p>📍 Hillsboro, OR</p>
-            <p>⏰ Open Until 10 PM</p>
-            <p>⭐⭐⭐⭐⭐ 4.9</p>
-            <p>Japanese Cuisine</p>
-            <button
-              type="button"
-              onClick={() => {
-                // eslint-disable-next-line no-alert
-                alert(
-                  `Sakura Sushi
-    
-    Location: Hillsboro, OR
-    Rating: 4.9
-    Cuisine: Japanese
-    Open Until 9 PM`,
-                );
-              }}
-            >
-              View Details
-            </button>
-          </div>
+        <div className="category-list text-center">
+          <CuisineButtons cuisine="🍕 Pizza" />
+          <CuisineButtons cuisine="🍔 Burger" />
+          <CuisineButtons cuisine="🍣 Sushi" />
+          <CuisineButtons cuisine="☕ Cafe" />
+          <CuisineButtons cuisine="🥗 Healthy" />
+          <CuisineButtons cuisine="🍜 Asian" />
         </div>
       </section>
+      <section
+        id="restaurants"
+        className="feature bg-base-200/40 px-4 py-4 sm:px-6 lg:pb-6"
+      >
+        <h2 className="text-center text-2xl font-medium pb-4">
+          Featured Restaurants
+        </h2>
+        <div
+          className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-6
+        md:grid-cols-2 lg:grid-cols-3"
+        >
+          {/* Keep the hardcoded restaurants to have content on the homepage */}
+          <RestaurantCard
+            id="pizza-card"
+            image={pizza}
+            name="🍕 Mario's Pizza"
+            location="Hillsboro, OR"
+            hours="Open Until 10 PM"
+            rating={4.8}
+            ratingStars="⭐⭐⭐⭐⭐"
+            cuisine="Italian Cuisine"
+            mostRecentReview="Great pizza and friendly staff."
+            username="Sarah"
+          />
 
-   <section id="reviews" className="reviews">
-  <h2>Latest Reviews</h2>
-<h3>Add a Review</h3>
+          <RestaurantCard
+            id="burger-card"
+            image={burger}
+            name="🍔 Burger House"
+            location="Beaverton, OR"
+            hours="Open Now"
+            rating={4.5}
+            ratingStars="⭐⭐⭐⭐"
+            cuisine="American Cuisine"
+            mostRecentReview="One of the best burgers in town!"
+            username="Mike"
+          />
 
-<input
-  type="text"
-  placeholder="Your name"
-  value={name}
-  onChange={(e) => setName(e.target.value)}
-/>
-
-
-<select
-  value={rating}
-  onChange={(e) => setRating(e.target.value)}
->
-  <option value="5">5 ⭐</option>
-  <option value="4">4 ⭐</option>
-  <option value="3">3 ⭐</option>
-  <option value="2">2 ⭐</option>
-  <option value="1">1 ⭐</option>
-</select>
-
-<textarea
-  placeholder="Write your review..."
-  value={review}
-  onChange={(e) => setReview(e.target.value)}
-></textarea>
-
-<button onClick={handleSubmit}>
-  Submit Review
-</button>
-
-  <div className="cards">
-    <div className="card">
-      <h3>🍣 Sushi World</h3>
-      <p>⭐⭐⭐⭐⭐</p>
-      <p>"Amazing sushi! Fresh fish and excellent service."</p>
-      <p><strong>- John</strong></p>
+          <RestaurantCard
+            id="sushi-card"
+            image={sushi}
+            name="🍣 Sushi World"
+            location="Hillsboro, OR"
+            hours="Open Until 10 PM"
+            rating={4.9}
+            ratingStars="⭐⭐⭐⭐⭐"
+            cuisine="Japanese Cuisine"
+            mostRecentReview="Amazing sushi! Fresh fish and excellent service."
+            username="John"
+          />
+          {/* Displays all the restaurants fetched from the database (real restaurants) */}
+          {restaurants.map((restaurant) => (
+            <RestaurantCard
+              id={`${restaurant.name}_card`}
+              restaurantId={`${restaurant.id}`}
+              image="https://placehold.co/50"
+              name={restaurant.name}
+              location={restaurant.city}
+              hours="Open Until 10 PM"
+              rating={4.9}
+              ratingStars="⭐⭐⭐⭐⭐"
+              cuisine="Japanese Cuisine"
+              mostRecentReview="Amazing sushi! Fresh fish and excellent service."
+              username="John"
+            />
+          ))}
+        </div>
+      </section>
     </div>
-
-    <div className="card">
-      <h3>🍕 Mario's Pizza</h3>
-      <p>⭐⭐⭐⭐</p>
-      <p>"Great pizza and friendly staff."</p>
-      <p><strong>- Sarah</strong></p>
-    </div>
-
-    <div className="card">
-      <h3>🍔 Burger House</h3>
-      <p>⭐⭐⭐⭐⭐</p>
-      <p>"One of the best burgers in town!"</p>
-      <p><strong>- Mike</strong></p>
-    </div>
-  </div>
-</section>
-
-</div>
-);
+  );
 }
-
-
-
 
 // Which component to show for each URL path; anything else shows Home.
 const PAGES = { '/login': Login, '/register': Register };
@@ -281,54 +218,12 @@ function App() {
   }, [me, Page]);
 
   return (
-   
-
-    <div>
-      <nav className="navbar">
-        <h2>Restaurant Reviewer</h2>
-        <ul>
-          <li>
-            {/* aria-current tells screen readers which page is open */}
-            <a href="/" aria-current={Page === Home ? 'page' : undefined}>
-              Home
-            </a>
-          </li>
-          {/* "/#..." instead of "#..." so these also work from /login or a profile page */}
-          <li>
-            <a href="/#restaurants">Restaurants</a>
-          </li>
-          <li>
-            <a href="/#reviews">Reviews</a>
-          </li>
-          {/* Nothing until /api/me answers, so a logged-in user never sees "Login" flash */}
-          {me === null && (
-            <li>
-              <a href="/login" aria-current={Page === Login ? 'page' : undefined}>
-                Login
-              </a>
-            </li>
-          )}
-          {me && (
-            <>
-              <li>
-                <a href={myProfile} aria-current={path === myProfile ? 'page' : undefined}>
-                  Profile
-                </a>
-              </li>
-              <li>
-                <button type="button" className="nav-button" onClick={handleLogout}>
-                  Logout
-                </button>
-              </li>
-            </>
-          )}
-        </ul>
-      </nav>
-
-      <Page />
-      <footer>
-        <p>© 2026 Restaurant Reviewer. All rights reserved.</p>
-      </footer>
+    <div className="flex min-h-screen flex-col">
+      <main className="flex-1 pb-0">
+        <Navbar me={me} myProfile={myProfile} onLogout={handleLogout} />
+        <Page />
+      </main>
+      <Footer isHome={path === '/'} />
     </div>
   );
 }
