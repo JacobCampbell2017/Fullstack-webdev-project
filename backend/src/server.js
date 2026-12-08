@@ -7,6 +7,7 @@ const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const restaurantRoutes = require('./routes/restaurants');
 const reviewRoutes = require('./routes/reviews');
+const feedRoutes = require('./routes/feed');
 
 // Stop right away instead of running with no way to sign session cookies.
 if (!process.env.SESSION_SECRET) {
@@ -43,6 +44,8 @@ app.use('/api/users', userRoutes);
 // Connects api prefix with restaurant routes
 app.use('/api', restaurantRoutes);
 app.use('/api', reviewRoutes);
+// Logged-in user's feed (/api/feed).
+app.use('/api/feed', feedRoutes);
 
 // Check database connection
 app.get('/api/health', async (req, res) => {

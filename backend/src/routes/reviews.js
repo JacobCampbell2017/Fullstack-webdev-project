@@ -18,14 +18,14 @@ router.get('/reviews', async (req, res) => {
 router.get('/reviews/:userId', async (req, res) => {
   try {
     const { userId } = req.params;
-    const sql = 'SELECT * FROM reviews WHERE userId = ?';
+    const sql = 'SELECT * FROM reviews WHERE user_id = ?';
     const [reviews] = await db.query(sql, [userId]);
 
     // Handling if nothing was returned from the query
     if (reviews.length === 0) {
       return res.status(404).json({ message: 'No reviews posted yet' });
     }
-    return res.json(reviews[0]);
+    return res.json(reviews);
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: 'Error fetching reviews' });
@@ -49,7 +49,8 @@ router.get('/reviews/restaurant/:restaurantId', async (req, res) => {
 // POST a new review
 router.post('/reviews', async (req, res) => {
   try {
-    const { restaurantId, rating, body } = req.body;
+    // The homepage card sends restaurant_id
+    const { restaurant_id: restaurantId, rating, body } = req.body || {};
     // Get the logged in user from the session
     const { userId } = req.session;
 
@@ -66,7 +67,7 @@ router.post('/reviews', async (req, res) => {
     // Check required fields
     if (!restaurantId || !rating) {
       return res.status(400).json({
-        message: 'restaurantId and rating are required',
+        message: 'restaurant_id and rating are required',
       });
     }
     if (rating < 1 || rating > 5) {
@@ -76,7 +77,7 @@ router.post('/reviews', async (req, res) => {
     }
 
     const sql = `
-      INSERT INTO reviews (userId, username, restaurantId, rating, body)
+      INSERT INTO reviews (user_id, username, restaurant_id, rating, body)
       VALUES (?, ?, ?, ?, ?)
     `;
 
@@ -92,6 +93,10 @@ router.post('/reviews', async (req, res) => {
       message: 'Review added successfully',
     });
   } catch (err) {
+    // UNIQUE (user_id, restaurant_id) in schema.sql
+    if (err.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ message: 'You already reviewed this restaurant' });
+    }
     console.error(err);
     return res.status(500).json({
       message: 'Error adding review',

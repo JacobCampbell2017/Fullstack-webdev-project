@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+import Feed from './pages/Feed';
+import ManageRestaurants from './pages/ManageRestaurants';
 
-import pizza from './assets/pizza.jpg';
-import burger from './assets/burger.jpg';
-import sushi from './assets/sushi.jpg';
 import CuisineButtons from './components/CuisineButtons';
 import RestaurantCard from './components/RestaurantCard';
 import Navbar from './components/Navbar';
@@ -63,16 +62,12 @@ function Home() {
             transition-colors hover:bg-orange-400 sm:w-32"
             type="button"
             onClick={() => {
-              if (search.toLowerCase() === 'pizza') {
-                document.getElementById('pizza-card').scrollIntoView({
-                  behavior: 'smooth',
-                });
-              } else if (search.toLowerCase() === 'burger') {
-                document.getElementById('burger-card').scrollIntoView({
-                  behavior: 'smooth',
-                });
-              } else if (search.toLowerCase() === 'sushi') {
-                document.getElementById('sushi-card').scrollIntoView({
+              // First restaurant whose name or cuisine contains the search, e.g. "pizza"
+              const query = search.trim().toLowerCase();
+              const match = query && restaurants.find((r) => [r.name, r.cuisine]
+                .some((value) => value && value.toLowerCase().includes(query)));
+              if (match) {
+                document.getElementById(`${match.name}_card`).scrollIntoView({
                   behavior: 'smooth',
                 });
               } else {
@@ -110,51 +105,13 @@ function Home() {
           className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-6
         md:grid-cols-2 lg:grid-cols-3"
         >
-          {/* Keep the hardcoded restaurants to have content on the homepage */}
-          <RestaurantCard
-            id="pizza-card"
-            image={pizza}
-            name="🍕 Mario's Pizza"
-            location="Hillsboro, OR"
-            hours="Open Until 10 PM"
-            rating={4.8}
-            ratingStars="⭐⭐⭐⭐⭐"
-            cuisine="Italian Cuisine"
-            mostRecentReview="Great pizza and friendly staff."
-            username="Sarah"
-          />
-
-          <RestaurantCard
-            id="burger-card"
-            image={burger}
-            name="🍔 Burger House"
-            location="Beaverton, OR"
-            hours="Open Now"
-            rating={4.5}
-            ratingStars="⭐⭐⭐⭐"
-            cuisine="American Cuisine"
-            mostRecentReview="One of the best burgers in town!"
-            username="Mike"
-          />
-
-          <RestaurantCard
-            id="sushi-card"
-            image={sushi}
-            name="🍣 Sushi World"
-            location="Hillsboro, OR"
-            hours="Open Until 10 PM"
-            rating={4.9}
-            ratingStars="⭐⭐⭐⭐⭐"
-            cuisine="Japanese Cuisine"
-            mostRecentReview="Amazing sushi! Fresh fish and excellent service."
-            username="John"
-          />
           {/* Displays all the restaurants fetched from the database (real restaurants) */}
           {restaurants.map((restaurant) => (
             <RestaurantCard
+              key={restaurant.id}
               id={`${restaurant.name}_card`}
               restaurantId={`${restaurant.id}`}
-              image="https://placehold.co/50"
+              image={restaurant.image_url || 'https://placehold.co/50'}
               name={restaurant.name}
               location={restaurant.city}
               hours="Open Until 10 PM"
@@ -172,7 +129,12 @@ function Home() {
 }
 
 // Which component to show for each URL path; anything else shows Home.
-const PAGES = { '/login': Login, '/register': Register };
+const PAGES = {
+  '/login': Login,
+  '/register': Register,
+  '/feed': Feed,
+  '/admin/restaurants': ManageRestaurants,
+};
 
 // Ends the session on the server, then sends the user back to the login page.
 async function handleLogout() {

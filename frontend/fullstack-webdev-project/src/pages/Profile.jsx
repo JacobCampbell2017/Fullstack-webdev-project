@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { Style, Avatar } from '@dicebear/core';
 import definition from '@dicebear/styles/line-face.json';
 import RestaurantCard from '../components/RestaurantCard';
-import sushi from '../assets/sushi.jpg';
+// Served from public/images
+const sushi = '/images/sushi.jpg';
 
 export default function Profile() {
   // "/users/jacob" -> "jacob". Left URL-encoded on purpose; it goes straight into a URL below.
