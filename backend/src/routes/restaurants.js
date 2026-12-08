@@ -108,10 +108,10 @@ router.get('/cuisines', async (req, res) => {
 router.post('/restaurants', authAdmin, async (req, res) => {
   try {
     const {
-      price, name, city, address, cuisine,
-    } = req.body;
-    const sql = 'INSERT INTO restaurants (price, name, city, address, cuisine) '
-      + 'VALUES (?, ?, ?, ?, ?)';
+      price, name, city, address, cuisine, imageUrl,
+    } = req.body || {};
+    const sql = 'INSERT INTO restaurants (price, name, city, address, cuisine, image_url) '
+      + 'VALUES (?, ?, ?, ?, ?, ?)';
     const params = [];
 
     // Regular expressions for string input validation
@@ -121,9 +121,10 @@ router.post('/restaurants', authAdmin, async (req, res) => {
 
     // Validation for fields before they're entered into db
     if (!price || !name || !city || !address || !cuisine) {
-      return res.status(400).json({ message: 'All fields must be filled out' });
+      return res.status(400).json({ error: 'All fields must be filled out' });
     }
-    if (!price.match(onlyDigits)) {
+    // String() so a number like 2 is checked the same as "2"
+    if (!String(price).match(onlyDigits)) {
       return res.status(400).json({ error: 'Price levels range from 1-3' });
     }
     if (
@@ -136,6 +137,10 @@ router.post('/restaurants', authAdmin, async (req, res) => {
         .status(400)
         .json({ error: 'No special characters or numbers allowed' });
     }
+    // Optional image link (path or https)
+    if (imageUrl && !/^(\/|https?:\/\/)\S{1,250}$/.test(imageUrl)) {
+      return res.status(400).json({ error: 'Image must be a /path or an http(s) link' });
+    }
 
     // Add fields into the params array
     params.push(price);
@@ -143,13 +148,31 @@ router.post('/restaurants', authAdmin, async (req, res) => {
     params.push(city);
     params.push(address);
     params.push(cuisine);
+    params.push(imageUrl || null);
 
     // Add restaurant into the db
-    await db.query(sql, params);
-    return res.status(201).json({ message: 'Successfully created restaurant' });
+    const [result] = await db.query(sql, params);
+    return res
+      .status(201)
+      .json({ id: result.insertId, message: 'Successfully created restaurant' });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: 'Error adding restaurant' });
+  }
+});
+
+// DELETE /api/restaurants/:id removes one restaurant (admins only).
+// Its reviews are deleted with it (ON DELETE CASCADE in schema.sql).
+router.delete('/restaurants/:id', authAdmin, async (req, res) => {
+  try {
+    const [result] = await db.query('DELETE FROM restaurants WHERE id = ?', [req.params.id]);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Restaurant not found' });
+    }
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Error removing restaurant' });
   }
 });
 

@@ -54,6 +54,18 @@ function Navbar({ me, myProfile, onLogout }) {
           {me && (
             <>
               <li>
+                <a href="/feed" className="rounded-xl">
+                  Feed
+                </a>
+              </li>
+              {me.user_role === 'admin' && (
+                <li>
+                  <a href="/admin/restaurants" className="rounded-xl">
+                    Manage Restaurants
+                  </a>
+                </li>
+              )}
+              <li>
                 <a href={myProfile} className="rounded-xl">
                   Profile
                 </a>
@@ -101,6 +113,18 @@ function Navbar({ me, myProfile, onLogout }) {
           {/* Render profile and logout buttons if user is logged in */}
           {me && (
             <>
+              <li>
+                <a href="/feed" className="rounded-xl">
+                  Feed
+                </a>
+              </li>
+              {me.user_role === 'admin' && (
+                <li>
+                  <a href="/admin/restaurants" className="rounded-xl">
+                    Manage Restaurants
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={myProfile}

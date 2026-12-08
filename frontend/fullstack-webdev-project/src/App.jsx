@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+import Feed from './pages/Feed';
+import ManageRestaurants from './pages/ManageRestaurants';
 
 import pizza from './assets/pizza.jpg';
 import burger from './assets/burger.jpg';
@@ -172,7 +174,12 @@ function Home() {
 }
 
 // Which component to show for each URL path; anything else shows Home.
-const PAGES = { '/login': Login, '/register': Register };
+const PAGES = {
+  '/login': Login,
+  '/register': Register,
+  '/feed': Feed,
+  '/admin/restaurants': ManageRestaurants,
+};
 
 // Ends the session on the server, then sends the user back to the login page.
 async function handleLogout() {

@@ -18,7 +18,9 @@ CREATE TABLE IF NOT EXISTS restaurants (
   name VARCHAR(100) NOT NULL,
   city VARCHAR(100) NOT NULL,
   address VARCHAR(255),
-  cuisine VARCHAR(50)
+  cuisine VARCHAR(50),
+  -- NULL means no photo; the frontend shows a placeholder instead.
+  image_url VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS reviews (
