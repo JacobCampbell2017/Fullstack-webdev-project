@@ -23,11 +23,11 @@ async function request(url, options) {
 }
 
 // The restaurant routes send errors as either { error } or { message }.
-function errorText(data) {
+export function errorText(data) {
   return data.error || data.message || 'Something went wrong.';
 }
 
-function matchesSearch(restaurant, search) {
+export function matchesSearch(restaurant, search) {
   const query = search.trim().toLowerCase();
   return [restaurant.name, restaurant.city, restaurant.cuisine]
     .some((value) => value && value.toLowerCase().includes(query));
