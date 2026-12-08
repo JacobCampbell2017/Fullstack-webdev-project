@@ -5,8 +5,6 @@ import definition from '@dicebear/styles/line-face.json';
 import RestaurantCard from '../components/RestaurantCard';
 import sushi from '../assets/sushi.jpg';
 
-// For the avatars on the profile page
-
 export default function Profile() {
   // "/users/jacob" -> "jacob". Left URL-encoded on purpose; it goes straight into a URL below.
   const username = window.location.pathname.split('/')[2];
@@ -132,11 +130,6 @@ export default function Profile() {
               rating={4.9}
               ratingStars="⭐⭐⭐⭐⭐"
               cuisine="Japanese Cuisine"
-              detailsName="Sakura Sushi"
-              detailsLocation="Hillsboro, OR"
-              detailsRating={4.9}
-              detailsCuisine="Japanese"
-              detailsHours="9 PM"
             />
             {' '}
             <RestaurantCard
@@ -148,11 +141,6 @@ export default function Profile() {
               rating={4.9}
               ratingStars="⭐⭐⭐⭐⭐"
               cuisine="Japanese Cuisine"
-              detailsName="Sakura Sushi"
-              detailsLocation="Hillsboro, OR"
-              detailsRating={4.9}
-              detailsCuisine="Japanese"
-              detailsHours="9 PM"
             />
             {' '}
             <RestaurantCard
@@ -164,11 +152,6 @@ export default function Profile() {
               rating={4.9}
               ratingStars="⭐⭐⭐⭐⭐"
               cuisine="Japanese Cuisine"
-              detailsName="Sakura Sushi"
-              detailsLocation="Hillsboro, OR"
-              detailsRating={4.9}
-              detailsCuisine="Japanese"
-              detailsHours="9 PM"
             />
             {' '}
           </div>

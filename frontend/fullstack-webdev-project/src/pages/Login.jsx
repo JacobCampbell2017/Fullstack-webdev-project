@@ -51,7 +51,7 @@ export default function Login() {
 
   return (
     <div className="flex flex-col justify-center">
-      <div className="flex flex-1 items-center justify-center mt-15 px-4 py-8">
+      <div className="flex flex-1 items-center justify-center mt-35 px-4 py-8">
         <div className="card w-full max-w-md border border-base-300 bg-[#FFF1DC] p-10 shadow-sm">
           <h1 className="card-title mb-4 justify-center text-center text-2xl font-bold">
             Log in
