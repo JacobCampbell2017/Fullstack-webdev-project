@@ -1,18 +1,18 @@
-import { useEffect, useState } from "react";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Profile from "./pages/Profile";
+import { useEffect, useState } from 'react';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Profile from './pages/Profile';
 
-import pizza from "./assets/pizza.jpg";
-import burger from "./assets/burger.jpg";
-import sushi from "./assets/sushi.jpg";
-import CuisineButtons from "./components/CuisineButtons";
-import RestaurantCard from "./components/RestaurantCard";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import pizza from './assets/pizza.jpg';
+import burger from './assets/burger.jpg';
+import sushi from './assets/sushi.jpg';
+import CuisineButtons from './components/CuisineButtons';
+import RestaurantCard from './components/RestaurantCard';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
 function Home() {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [restaurants, setRestaurants] = useState([]);
 
   // Runs when someone visits the homepage
@@ -20,14 +20,13 @@ function Home() {
   useEffect(() => {
     async function getRestaurants() {
       try {
-        const response = await fetch("/api/restaurants");
+        const response = await fetch('/api/restaurants');
         if (!response.ok) {
-          alert("Failed to get restaurants");
+          alert('Failed to get restaurants');
         }
 
         const data = await response.json();
         setRestaurants(data);
-        setProfile(profileData.user);
       } catch (err) {
         console.error(err);
       }
@@ -64,20 +63,20 @@ function Home() {
             transition-colors hover:bg-orange-400 sm:w-32"
             type="button"
             onClick={() => {
-              if (search.toLowerCase() === "pizza") {
-                document.getElementById("pizza-card").scrollIntoView({
-                  behavior: "smooth",
+              if (search.toLowerCase() === 'pizza') {
+                document.getElementById('pizza-card').scrollIntoView({
+                  behavior: 'smooth',
                 });
-              } else if (search.toLowerCase() === "burger") {
-                document.getElementById("burger-card").scrollIntoView({
-                  behavior: "smooth",
+              } else if (search.toLowerCase() === 'burger') {
+                document.getElementById('burger-card').scrollIntoView({
+                  behavior: 'smooth',
                 });
-              } else if (search.toLowerCase() === "sushi") {
-                document.getElementById("sushi-card").scrollIntoView({
-                  behavior: "smooth",
+              } else if (search.toLowerCase() === 'sushi') {
+                document.getElementById('sushi-card').scrollIntoView({
+                  behavior: 'smooth',
                 });
               } else {
-                alert("Restaurant not found.");
+                alert('Restaurant not found.');
               }
             }}
           >
@@ -155,7 +154,7 @@ function Home() {
             <RestaurantCard
               id={`${restaurant.name}_card`}
               restaurantId={`${restaurant.id}`}
-              image={"https://placehold.co/50"}
+              image="https://placehold.co/50"
               name={restaurant.name}
               location={restaurant.city}
               hours="Open Until 10 PM"
@@ -173,35 +172,35 @@ function Home() {
 }
 
 // Which component to show for each URL path; anything else shows Home.
-const PAGES = { "/login": Login, "/register": Register };
+const PAGES = { '/login': Login, '/register': Register };
 
 // Ends the session on the server, then sends the user back to the login page.
 async function handleLogout() {
   try {
-    const res = await fetch("/api/logout", { method: "POST" });
+    const res = await fetch('/api/logout', { method: 'POST' });
     if (!res.ok) {
       throw new Error(`Logout failed with status ${res.status}`);
     }
-    window.location.href = "/login";
+    window.location.href = '/login';
   } catch (err) {
     console.error(err);
     // eslint-disable-next-line no-alert
-    alert("Could not log out. Try again.");
+    alert('Could not log out. Try again.');
   }
 }
 
 function App() {
   // Current URL path without a trailing slash, so /login/ also matches '/login'.
-  const path = window.location.pathname.replace(/\/+$/, "");
+  const path = window.location.pathname.replace(/\/+$/, '');
   // /users/<name> can't be an exact key in PAGES, so it's matched by its start.
-  const Page = PAGES[path] || (path.startsWith("/users/") ? Profile : Home);
+  const Page = PAGES[path] || (path.startsWith('/users/') ? Profile : Home);
   // Who is logged in: undefined while checking, null if nobody, else { id, username, user_role }.
   const [me, setMe] = useState(undefined);
   const myProfile = me && `/users/${encodeURIComponent(me.username)}`;
 
   // Runs once on page load. The browser sends the session cookie, so a login survives reloads.
   useEffect(() => {
-    fetch("/api/me")
+    fetch('/api/me')
       .then((res) => (res.ok ? res.json() : { user: null })) // 401 just means "not logged in"
       .then((data) => setMe(data.user))
       .catch((err) => {
@@ -214,7 +213,7 @@ function App() {
   // replace() keeps /login out of history, so Back doesn't bounce them here again.
   useEffect(() => {
     if (me && (Page === Login || Page === Register)) {
-      window.location.replace("/");
+      window.location.replace('/');
     }
   }, [me, Page]);
 
@@ -224,7 +223,7 @@ function App() {
         <Navbar me={me} myProfile={myProfile} onLogout={handleLogout} />
         <Page />
       </main>
-      <Footer isHome={path === "/"} />
+      <Footer isHome={path === '/'} />
     </div>
   );
 }
