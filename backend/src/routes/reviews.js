@@ -15,16 +15,13 @@ router.get('/reviews', async (req, res) => {
 });
 
 // GET reviews from a specific user
-router.get('/reviews/:userId', async (req, res) => {
+router.get('/reviews/:username', async (req, res) => {
   try {
-    const { userId } = req.params;
-    const sql = 'SELECT * FROM reviews WHERE user_id = ?';
-    const [reviews] = await db.query(sql, [userId]);
+    const { username } = req.params;
+    // Get all reviews for the user through their username
+    const sql = 'SELECT * FROM reviews WHERE username = ?';
+    const [reviews] = await db.query(sql, [username]);
 
-    // Handling if nothing was returned from the query
-    if (reviews.length === 0) {
-      return res.status(404).json({ message: 'No reviews posted yet' });
-    }
     return res.json(reviews);
   } catch (err) {
     console.error(err);

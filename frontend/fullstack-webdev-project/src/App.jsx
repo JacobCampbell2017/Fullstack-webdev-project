@@ -110,7 +110,7 @@ function Home() {
             <RestaurantCard
               key={restaurant.id}
               id={`${restaurant.name}_card`}
-              restaurantId={`${restaurant.id}`}
+              restaurantId={restaurant.id}
               image={restaurant.image_url || 'https://placehold.co/50'}
               name={restaurant.name}
               location={restaurant.city}

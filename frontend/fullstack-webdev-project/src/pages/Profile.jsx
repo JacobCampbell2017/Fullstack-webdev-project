@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Style, Avatar } from '@dicebear/core';
 import definition from '@dicebear/styles/line-face.json';
-import RestaurantCard from '../components/RestaurantCard';
+import ReviewCard from '../components/ReviewCard';
 // Served from public/images
 const sushi = '/images/sushi.jpg';
 
@@ -12,6 +12,8 @@ export default function Profile() {
   // { username, joinedAt } from the server, or null while loading.
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState('');
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   // Randomized avatar depending on the user's username
   const style = new Style(definition);
@@ -42,6 +44,29 @@ export default function Profile() {
     load();
   }, [username]);
 
+  useEffect(() => {
+    const getReviews = async () => {
+      try {
+        setLoading(true);
+
+        const response = await fetch(`/api/reviews/${username}`);
+
+        if (!response.ok) {
+          console.error('Failed to get all reviews');
+          return;
+        }
+
+        const data = await response.json();
+        setReviews(data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    getReviews();
+  }, [username]);
+
   // Executes if profile loading fails
   if (error) {
     return (
@@ -70,7 +95,6 @@ export default function Profile() {
         {/* This is the profile information
          * Profile picture
          * Reviews
-         * Likes
          * Member since ...
          */}
         <aside
@@ -84,8 +108,19 @@ export default function Profile() {
           />
           <h1 className="text-center text-2xl font-bold">{profile.username}</h1>
           <div className="mt-2 h-px w-32 bg-neutral-300 opacity-60" />
-          <p className="my-6 -translate-x-6">* Reviews</p>
-          <p className="-mt-4 -translate-x-8.5">* Likes</p>
+          {reviews.length === 1 ? (
+            <p className="my-6 -translate-x-6">
+              {reviews.length}
+              {' '}
+              Review
+            </p>
+          ) : (
+            <p className="my-6 -translate-x-6">
+              {reviews.length}
+              {' '}
+              Reviews
+            </p>
+          )}
           <p className="mt-auto text-center font-extralight text-xs">
             Member since
             <br />
@@ -112,8 +147,19 @@ export default function Profile() {
               {profile.username}
             </h1>
             <div className="mt-2 h-px w-[30vh] bg-neutral-300 opacity-50" />
-            <p className="my-6 text-lg">* Reviews</p>
-            <p className="-mt-5 -translate-x-2.5 text-lg">* Likes</p>
+            {reviews.length === 1 ? (
+              <p className="my-6 text-lg">
+                {reviews.length}
+                {' '}
+                Review
+              </p>
+            ) : (
+              <p className="my-6 text-lg">
+                {reviews.length}
+                {' '}
+                Reviews
+              </p>
+            )}
             <p className="mt-6 my-4 text-center text-xs font-extralight">
               Member since
               <br />
@@ -122,39 +168,21 @@ export default function Profile() {
           </div>
           {/* These should be all the reviews that the user has written */}
           <div className="flex flex-col gap-4">
-            <RestaurantCard
-              id="sushi-card"
-              image={sushi}
-              name="🍣 Sushi World"
-              location="Hillsboro, OR"
-              hours="Open Until 10 PM"
-              rating={4.9}
-              ratingStars="⭐⭐⭐⭐⭐"
-              cuisine="Japanese Cuisine"
-            />
-            {' '}
-            <RestaurantCard
-              id="sushi-card"
-              image={sushi}
-              name="🍣 Sushi World"
-              location="Hillsboro, OR"
-              hours="Open Until 10 PM"
-              rating={4.9}
-              ratingStars="⭐⭐⭐⭐⭐"
-              cuisine="Japanese Cuisine"
-            />
-            {' '}
-            <RestaurantCard
-              id="sushi-card"
-              image={sushi}
-              name="🍣 Sushi World"
-              location="Hillsboro, OR"
-              hours="Open Until 10 PM"
-              rating={4.9}
-              ratingStars="⭐⭐⭐⭐⭐"
-              cuisine="Japanese Cuisine"
-            />
-            {' '}
+            {/* eslint-disable-next-line no-nested-ternary */}
+            {loading ? (
+              <p>Loading reviews...</p>
+            ) : reviews.length > 0 ? (
+              reviews.map((review) => (
+                <ReviewCard key={review.id} review={review} />
+              ))
+            ) : (
+              <p
+                className="text-xl text-center lg:translate-y-85 md:translate-y-85
+              sm:translate-y-10"
+              >
+                You haven&apos;t written any reviews yet
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 // you use throughout the frontend.
 
 // This component is for the restaurant cards that are displayed in the
-// homepage (and temporarily the profile page).
+// homepage.
 function RestaurantCard({
   id,
   restaurantId,
